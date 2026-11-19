@@ -5,8 +5,9 @@
 # Defaults follow the reference template (lab/): the socket name in snake_case,
 # "rgba" for the beauty, Cryptomatte keeps Blender's names.
 #
-# Outputs that are not in this list (Shader AOVs, Light Groups, anything a
-# future Blender adds) keep their socket name on the File Output node.
+# Outputs that are not in this list (Shader AOVs, anything a future Blender
+# adds) keep their socket name on the File Output node; Light Groups
+# ("Combined_<group>") get the group name.
 
 from collections import namedtuple
 
@@ -19,13 +20,13 @@ GROUPS = (
 )
 
 # Sub-titles of the Light group, as in the View Layer > Passes > Light panel.
-# (id, title, note: what Eevee calls it / which engine has it)
+# An engine in parentheses: only that engine has those passes.
 LIGHT_SUBS = (
-    ("DIFFUSE", "Diffuse", "Eevee: Light, Color"),
-    ("GLOSSY", "Glossy", "Eevee: Specular Light, Color"),
-    ("TRANSMISSION", "Transmission", "Cycles only"),
-    ("VOLUME", "Volume", "Eevee: Light"),
-    ("OTHER", "Other", ""),
+    ("DIFFUSE", "Diffuse"),
+    ("GLOSSY", "Glossy"),
+    ("TRANSMISSION", "Transmission (Cycles)"),
+    ("VOLUME", "Volume"),
+    ("OTHER", "Other"),
 )
 
 # socket: Render Layers output; default: layer name; group / sub: where the
@@ -56,19 +57,16 @@ PASSES = (
     _p("Debug Sample Count", "debug_sample_count", "DATA"),
     # Light
     _p("Diffuse Direct", "diffuse_direct", "LIGHT", "DIFFUSE", True, "Direct"),
-    _p("Diffuse Indirect", "diffuse_indirect", "LIGHT", "DIFFUSE", True, "Indirect"),
+    _p("Diffuse Indirect", "diffuse_indirect", "LIGHT", "DIFFUSE", True, "Indirect (Cycles)"),
     _p("Diffuse Color", "diffuse_color", "LIGHT", "DIFFUSE", False, "Color"),
     _p("Glossy Direct", "glossy_direct", "LIGHT", "GLOSSY", True, "Direct"),
-    _p("Glossy Indirect", "glossy_indirect", "LIGHT", "GLOSSY", True, "Indirect"),
+    _p("Glossy Indirect", "glossy_indirect", "LIGHT", "GLOSSY", True, "Indirect (Cycles)"),
     _p("Glossy Color", "glossy_color", "LIGHT", "GLOSSY", False, "Color"),
     _p("Transmission Direct", "transmission_direct", "LIGHT", "TRANSMISSION", True, "Direct"),
     _p("Transmission Indirect", "transmission_indirect", "LIGHT", "TRANSMISSION", True, "Indirect"),
     _p("Transmission Color", "transmission_color", "LIGHT", "TRANSMISSION", False, "Color"),
     _p("Volume Direct", "volume_direct", "LIGHT", "VOLUME", True, "Direct"),
-    _p("Volume Indirect", "volume_indirect", "LIGHT", "VOLUME", True, "Indirect"),
-    _p("Volume Scatter", "volume_scatter", "LIGHT", "VOLUME", True, "Scatter"),
-    _p("Volume Transmit", "volume_transmit", "LIGHT", "VOLUME", True, "Transmit"),
-    _p("Volume Majorant", "volume_majorant", "LIGHT", "VOLUME", False, "Majorant"),
+    _p("Volume Indirect", "volume_indirect", "LIGHT", "VOLUME", True, "Indirect (Cycles)"),
     _p("Emission", "emission", "LIGHT", "OTHER"),
     _p("Environment", "environment", "LIGHT", "OTHER"),
     _p("Ambient Occlusion", "ambient_occlusion", "LIGHT", "OTHER"),
@@ -94,15 +92,16 @@ PASSES = (
 BY_SOCKET = {p.socket: p for p in PASSES}
 CRYPTO_BASES = tuple(p.socket for p in PASSES if p.group == "CRYPTO")
 
-# ---- Compact setup: the Light passes merged into a few layers.
+# ---- Compact setup: the Light passes merged into a few layers, the way the
+# Combined pass is built (Blender manual, Passes):
+#   diffuse = (Direct + Indirect) x Color, same for Glossy and Transmission.
 #   layer = (sum of the light sockets) x color socket
 # A socket a view layer lacks (Eevee has no Indirect, no Transmission) is left
 # out of the sum; a layer with no light socket at all is not made.
 # (key, row label, default layer name, light sockets, color socket)
 Compact = namedtuple("Compact", "key label default light color")
 COMPACT = (
-    Compact("diffuse_light", "Diffuse Light", "diffuse_light", ("Diffuse Direct", "Diffuse Indirect"), None),
-    Compact("diffuse_albedo", "Diffuse Albedo", "diffuse_albedo", ("Diffuse Color",), None),
+    Compact("diffuse", "Diffuse", "diffuse", ("Diffuse Direct", "Diffuse Indirect"), "Diffuse Color"),
     Compact("reflection", "Reflection", "reflection", ("Glossy Direct", "Glossy Indirect"), "Glossy Color"),
     Compact("refraction", "Refraction", "refraction",
             ("Transmission Direct", "Transmission Indirect"), "Transmission Color"),

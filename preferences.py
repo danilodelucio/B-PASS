@@ -5,10 +5,18 @@
 #   * Layer Names: the File Output layer name of every render pass, and which
 #     Light passes the Denoise option touches.
 
+import json
+
 import bpy
+from bpy_extras.io_utils import ExportHelper, ImportHelper
 
 from . import formats
 from .passes import COMPACT, GROUPS, LIGHT_SUBS, PASSES, compact_id, denoise_id, prop_id
+
+SETTINGS_KIND = "bpas_settings"
+SETTINGS_VERSION = 1
+# Enums computed from a hidden "<name>_s" string: the string is what gets saved.
+DYNAMIC_ENUMS = ("color_mode", "color_depth", "exr_codec", "display", "view", "look", "colorspace")
 
 # Dynamic enum items must stay referenced while Blender shows them.
 _items_keep = {}
@@ -163,6 +171,76 @@ class BPAS_OT_reset_output(bpy.types.Operator):
         return {"FINISHED"}
 
 
+def _settings_props(prefs):
+    """The preference names an export / import carries (not UI state)."""
+    for prop in prefs.bl_rna.properties:
+        name = prop.identifier
+        if name in ("rna_type", "bl_idname") or name.startswith("show_") or name in DYNAMIC_ENUMS:
+            continue
+        yield name
+
+
+class BPAS_OT_export_settings(bpy.types.Operator, ExportHelper):
+    """Save the output settings, layer names and denoise choices to a JSON file"""
+
+    bl_idname = "bpas.export_settings"
+    bl_label = "Export Settings"
+    bl_options = {"INTERNAL"}
+
+    filename_ext = ".json"
+    filter_glob: bpy.props.StringProperty(default="*.json", options={"HIDDEN"})
+
+    def invoke(self, context, event):
+        self.filepath = "bpas_settings.json"
+        return ExportHelper.invoke(self, context, event)
+
+    def execute(self, context):
+        prefs = get_prefs(context)
+        data = {"kind": SETTINGS_KIND, "version": SETTINGS_VERSION,
+                "settings": {n: getattr(prefs, n) for n in _settings_props(prefs)}}
+        with open(self.filepath, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2, sort_keys=True)
+        self.report({"INFO"}, f"Saved BPAS settings: {self.filepath}")
+        return {"FINISHED"}
+
+
+class BPAS_OT_import_settings(bpy.types.Operator, ImportHelper):
+    """Load output settings, layer names and denoise choices from a JSON file"""
+
+    bl_idname = "bpas.import_settings"
+    bl_label = "Import Settings"
+    bl_options = {"INTERNAL"}
+
+    filename_ext = ".json"
+    filter_glob: bpy.props.StringProperty(default="*.json", options={"HIDDEN"})
+
+    def execute(self, context):
+        try:
+            with open(self.filepath, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError) as exc:
+            self.report({"ERROR"}, f"Could not read {self.filepath}: {exc}")
+            return {"CANCELLED"}
+        if not isinstance(data, dict) or data.get("kind") != SETTINGS_KIND:
+            self.report({"ERROR"}, "Not a BPAS settings file")
+            return {"CANCELLED"}
+        prefs = get_prefs(context)
+        known = set(_settings_props(prefs))
+        loaded = skipped = 0
+        for name, value in data.get("settings", {}).items():
+            if name not in known:
+                skipped += 1
+                continue
+            try:
+                setattr(prefs, name, value)
+                loaded += 1
+            except (TypeError, ValueError):
+                skipped += 1
+        msg = f"Loaded {loaded} BPAS setting(s)" + (f", skipped {skipped}" if skipped else "")
+        self.report({"WARNING"} if skipped else {"INFO"}, msg)
+        return {"FINISHED"}
+
+
 def _section(layout, owner, show_prop, text):
     """A collapsible box; returns its column, or None when collapsed."""
     box = layout.box()
@@ -197,6 +275,9 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
     # ---- UI
     def draw(self, context):
         layout = self.layout
+        row = layout.row(align=True)
+        row.operator(BPAS_OT_import_settings.bl_idname, icon="IMPORT")
+        row.operator(BPAS_OT_export_settings.bl_idname, icon="EXPORT")
         col = _section(layout, self, "show_output", "Output")
         if col:
             self.draw_output(col)
@@ -276,19 +357,14 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
 
     def draw_light(self, layout):
         layout.label(text="Tick the passes the Denoise option should denoise.", icon="INFO")
-        for sid, title, note in LIGHT_SUBS:
-            head = layout.row()
-            head.label(text=title)
-            if note:
-                hint = head.row()
-                hint.alignment = "RIGHT"
-                hint.enabled = False
-                hint.label(text=note)
+        for sid, title in LIGHT_SUBS:
+            layout.separator(type="LINE")
+            layout.label(text=title)
             box = layout.column(align=True)
             for p in PASSES:
                 if p.sub == sid:
                     self.draw_row(box, p)
-            layout.separator(factor=0.5)
+        layout.separator(type="LINE")
         layout.prop(self, "denoise_lightgroups")
 
 
@@ -297,4 +373,5 @@ def get_prefs(context=None):
     return context.preferences.addons[__package__].preferences
 
 
-classes = (BPAS_OT_reset_names, BPAS_OT_reset_output, BPAS_Preferences)
+classes = (BPAS_OT_reset_names, BPAS_OT_reset_output, BPAS_OT_export_settings, BPAS_OT_import_settings,
+           BPAS_Preferences)

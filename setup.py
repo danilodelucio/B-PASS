@@ -5,8 +5,8 @@
 # Setups:
 #   STANDARD  the passes the view layer has enabled, one layer each.
 #   COMPACT   turns on the Light passes, then merges them (see passes.COMPACT):
-#             diffuse_light = Direct + Indirect, reflection = (Direct + Indirect)
-#             x Color... Denoise runs on the light sum, before the color multiply.
+#             diffuse = (Direct + Indirect) x Color, same for reflection /
+#             refraction. Denoise runs on the light sum, before the color multiply.
 
 import colorsys
 import random
@@ -76,10 +76,25 @@ def _view_layer(rl, context):
     return scene, scene.view_layers.get(rl.layer)
 
 
-def _is_lightgroup(view_layer, socket):
-    if view_layer is None:
-        return False
-    return any(socket == "Combined_" + g.name for g in view_layer.lightgroups)
+LIGHTGROUP_PREFIX = "Combined_"
+
+
+def _lightgroup(view_layer, socket):
+    """The Light Group behind a socket ("Combined_<group>"), else None."""
+    if view_layer is None or not socket.startswith(LIGHTGROUP_PREFIX):
+        return None
+    name = socket[len(LIGHTGROUP_PREFIX):]
+    return name if name in view_layer.lightgroups else None
+
+
+def random_color():
+    """A random hue at a fixed, dark saturation / value (node and frame colors)."""
+    return colorsys.hsv_to_rgb(random.random(), NODE_COLOR_SV, NODE_COLOR_SV)
+
+
+def _paint(node):
+    node.use_custom_color = True
+    node.color = random_color()
 
 
 def enable_compact_passes(scene, view_layer):
@@ -136,9 +151,11 @@ def plan_layers(prefs, rl, view_layer, denoise, compact=False):
         if entry:
             dn = denoise and entry.group == "LIGHT" and prefs.denoises(out.name)
             plan.append(Layer(prefs.name_of(out.name), stype, [out], None, dn))
-        else:   # Shader AOV, Light Group or a pass this add-on does not know: keep its name
-            dn = denoise and prefs.denoise_lightgroups and _is_lightgroup(view_layer, out.name)
-            plan.append(Layer(out.name, stype, [out], None, dn))
+        elif (group := _lightgroup(view_layer, out.name)) is not None:   # Light Group: its name
+            dn = denoise and prefs.denoise_lightgroups
+            plan.append(Layer(group, stype, [out], None, dn))
+        else:   # Shader AOV or a pass this add-on does not know: keep its name
+            plan.append(Layer(out.name, stype, [out], None, False))
     return plan
 
 
@@ -172,6 +189,7 @@ class _Graph:
         if frame not in self.frames:
             f = self.tree.nodes.new("NodeFrame")
             f.label = frame
+            _paint(f)
             self.frames[frame] = f
         n.parent = self.frames[frame]
         n.label = label
@@ -239,8 +257,7 @@ def build(context, tree, rl, prefs, denoise, file_name=None, compact=False):
     fo = tree.nodes.new("CompositorNodeOutputFile")
     fo.label = FILE_OUTPUT_LABEL
     fo.width = FILE_OUTPUT_WIDTH
-    fo.use_custom_color = True
-    fo.color = colorsys.hsv_to_rgb(random.random(), NODE_COLOR_SV, NODE_COLOR_SV)
+    _paint(fo)
     fo.location = (graph.x0 + (graph.width + 40 if graph.width else 0), rl.location.y)
     apply_output_settings(prefs, fo, file_name)
     fo.file_output_items.clear()

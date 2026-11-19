@@ -11,6 +11,7 @@ Blender 5.0+ (developed on 5.3). Work in progress, private.
      (Follow Scene / Override: color space for EXR, display / view / look / exposure /
      gamma for the others). Defaults = the reference template (`//output/{blend_name}`,
      `{blend_name}.####`, Multi-Layer EXR, Float (Full), PIZ, Follow Scene).
+   - **Import / Export Settings**: everything above to / from a JSON file.
    - **Layer Names**: the layer name of every render pass, by group (Light split into
      Diffuse / Glossy / Transmission / Volume / Other, as in the View Layer panel), which
      Light passes Denoise touches (icon toggle per pass, and Light Groups), and the
@@ -23,8 +24,8 @@ Blender 5.0+ (developed on 5.3). Work in progress, private.
 - One File Output per selected Render Layers node (label "BPAS - File Output", a random
   hue at saturation / value 0.3), one layer per **enabled** output, in socket order. Several Render Layers: each file name gets
   `_<view layer>` before the frame number so they never overwrite each other.
-- Known passes get the names from the preferences. **Shader AOVs, Light Groups** and
-  any unknown output keep their socket name.
+- Known passes get the names from the preferences. **Shader AOVs** and any unknown
+  output keep their socket name; **Light Groups** get the group name (no `Combined_`).
 - **Cryptomatte**: a `<base>` layer fed by the beauty, then `<base>00..02` (as in the template).
 - **Denoise** (Cycles only): one Denoise node per ticked Light pass (and Light Groups),
   with Denoising Albedo / Normal as guides, inside a "Denoise" frame. Turns on the
@@ -35,14 +36,13 @@ Blender 5.0+ (developed on 5.3). Work in progress, private.
 - **Compact** (Cycles, Eevee): turns on the Light passes, then merges them:
   | Layer | Cycles | Eevee |
   |---|---|---|
-  | diffuse_light | Diffuse Direct + Indirect | Diffuse Light |
-  | diffuse_albedo | Diffuse Color | Diffuse Color |
+  | diffuse | (Diffuse Direct + Indirect) x Diffuse Color | Diffuse Light x Color |
   | reflection | (Glossy Direct + Indirect) x Glossy Color | Specular Light x Color |
   | refraction | (Transmission Direct + Indirect) x Transmission Color | - |
   | volume | Volume Direct + Indirect | Volume Light |
 
   The merged passes leave the File Output; everything else stays as in Standard.
-  Helper Mix nodes go in a "Compact" frame. With Denoise, the light sum is denoised
+  Helper Mix nodes go in a "Compact" frame (frames get a random hue too). With Denoise, the light sum is denoised
   before the color multiply (a layer is denoised when any of its light passes is
   ticked in the preferences).
 

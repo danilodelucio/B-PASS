@@ -5,6 +5,9 @@ import bpy
 from . import setup
 from .preferences import get_prefs
 
+GITHUB_URL = "https://github.com/danilodelucio/BPAS-Blender-Passes-Auto-Setup"
+
+
 def _compositor_tree(context):
     space = context.space_data
     if space and space.type == "NODE_EDITOR" and space.tree_type == "CompositorNodeTree":
@@ -99,21 +102,22 @@ class BPAS_PT_panel(bpy.types.Panel):
                   icon="RENDERLAYERS" if n else "INFO")
         col.row().prop(context.scene, "bpas_setup", expand=True)
         row = col.row()
+        row.alignment = "LEFT"
+        row.enabled = context.scene.render.engine == "CYCLES"
         row.prop(context.scene, "bpas_denoise")
         hint = row.row()
-        hint.alignment = "RIGHT"
-        hint.enabled = False
-        hint.label(text="Cycles only")
+        hint.active = False
+        hint.label(text="(Cycles only)")
         row = col.row()
         row.scale_y = 1.5
         row.operator(BPAS_OT_create_file_output.bl_idname, icon="OUTPUT")
         col.separator()
         col.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
         layout.separator()
-        foot = layout.column()
-        foot.enabled = False
-        foot.label(text="Developed by Danilo de Lucio")
-        foot.label(text="www.danilodelucio.com")
+        foot = layout.row()
+        foot.alignment = "LEFT"
+        foot.active = False   # dimmed, still clickable
+        foot.operator("wm.url_open", text="Open BPAS GitHub page", icon="URL", emboss=False).url = GITHUB_URL
 
 
 classes = (BPAS_OT_create_file_output, BPAS_OT_open_preferences, BPAS_PT_panel)
