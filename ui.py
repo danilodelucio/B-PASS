@@ -5,7 +5,8 @@ import bpy
 from . import setup
 from .preferences import get_prefs
 
-GITHUB_URL = "https://github.com/danilodelucio/BPAS-Blender-Passes-Auto-Setup"
+GITHUB_URL = "https://github.com/danilodelucio/BPAS_BlenderPassesAutoSetup"
+MANUAL_URL = "https://docs.blender.org/manual/en/latest/render/layers/passes.html"
 
 
 def _compositor_tree(context):
@@ -114,10 +115,13 @@ class BPAS_PT_panel(bpy.types.Panel):
         col.separator()
         col.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
         layout.separator()
-        foot = layout.row()
-        foot.alignment = "LEFT"
+        foot = layout.column(align=True)
         foot.active = False   # dimmed, still clickable
-        foot.operator("wm.url_open", text="Open BPAS GitHub page", icon="URL", emboss=False).url = GITHUB_URL
+        for text, icon, url in (("Blender Manual: Render Passes", "HELP", MANUAL_URL),
+                                ("Open BPAS GitHub page", "URL", GITHUB_URL)):
+            row = foot.row()
+            row.alignment = "LEFT"
+            row.operator("wm.url_open", text=text, icon=icon, emboss=False).url = url
 
 
 classes = (BPAS_OT_create_file_output, BPAS_OT_open_preferences, BPAS_PT_panel)

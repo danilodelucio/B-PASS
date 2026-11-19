@@ -7,7 +7,7 @@ tagline = "Render passes to File Output, with custom names and denoise"
 maintainer = "Danilo de Lucio"
 type = "add-on"
 
-website = "https://github.com/danilodelucio/BPAS-Blender-Passes-Auto-Setup"
+website = "https://github.com/danilodelucio/BPAS_BlenderPassesAutoSetup"
 tags = ["Compositing", "Render"]
 
 # Built on the Blender 5 compositor API (scene.compositing_node_group,

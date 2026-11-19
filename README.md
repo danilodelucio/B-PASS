@@ -1,7 +1,8 @@
-# Blender Passes Auto Setup (BPAS)
+# BPAS - Blender Passes Auto Setup
 
 Render passes / AOVs to a File Output node, with custom layer names and denoise.
 Blender 5.0+ (developed on 5.3). Work in progress, private.
+Passes reference: [Blender Manual: Render Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html).
 
 ## Use
 1. **Edit > Preferences > Add-ons > Blender Passes Auto Setup** (once):
@@ -42,7 +43,7 @@ Blender 5.0+ (developed on 5.3). Work in progress, private.
   | volume | Volume Direct + Indirect | Volume Light |
 
   The merged passes leave the File Output; everything else stays as in Standard.
-  Helper Mix nodes go in a "Compact" frame (frames get a random hue too). With Denoise, the light sum is denoised
+  Helper nodes sit in rows next to the File Output socket they feed. Mix nodes go in a "Compact" frame (frames get a random hue too). With Denoise, the light sum is denoised
   before the color multiply (a layer is denoised when any of its light passes is
   ticked in the preferences).
 

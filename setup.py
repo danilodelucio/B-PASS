@@ -23,9 +23,16 @@ FILE_OUTPUT_LABEL = "BPAS - File Output"
 FILE_OUTPUT_WIDTH = 400
 NODE_COLOR_SV = 0.3   # node color: random hue, fixed saturation / value
 
+# Layout, in node-editor units (measured on 5.3 screenshots).
 GAP = 120          # Render Layers -> first column / File Output
-COLUMN = 200       # width of a column of helper nodes (Add, Denoise, Multiply)
-ROW_STEP = 36      # vertical step of the collapsed helper nodes
+HELPER_WIDTH = 180 # collapsed helper nodes (Add, Denoise, Multiply)
+COLUMN = 220       # column step of the helper nodes
+ROW_STEP = 42      # minimum vertical step between helper rows
+FRAME_GAP = 70     # extra room between two frames (frame label + border)
+CLUSTER_GAP = 160  # a helper row this far below the previous one starts a new frame
+FO_FIRST_SOCKET = 76   # File Output top -> first input socket (below directory / file name)
+SOCKET_DY = 22         # File Output input socket spacing
+HIDDEN_HALF = 10       # collapsed node top -> its socket line
 
 # One File Output layer: the sum of `light` (one or more outputs), denoised when
 # `dn`, multiplied by `color` when set.
@@ -164,14 +171,15 @@ def _socket(sockets, identifier):
 
 
 class _Graph:
-    """Helper nodes between the Render Layers and the File Output: columns of
-    collapsed nodes (Add | Denoise | Multiply), one row per layer that needs any."""
+    """Helper nodes between the Render Layers and the File Output: collapsed
+    nodes in columns (Add | Denoise | Multiply), one row per layer that needs
+    any, each row as close as it can get to its File Output socket. Rows of a
+    kind ("Compact" chains, "Denoise"-only layers) next to each other share a
+    frame; frames never overlap."""
 
-    def __init__(self, tree, rl, plan):
+    def __init__(self, tree, rl, plan, fo_y):
         self.tree = tree
-        self.frames = {}
         self.x0 = rl.location.x + rl.width + GAP
-        self.y0 = rl.location.y
         cols = []
         if any(len(l.light) > 1 for l in plan):
             cols.append("add")
@@ -180,26 +188,53 @@ class _Graph:
         if any(l.color is not None for l in plan):
             cols.append("multiply")
         self.cols = {c: i for i, c in enumerate(cols)}
-        self.width = len(cols) * COLUMN
-        self.row = 0
+        self.width = (len(cols) - 1) * COLUMN + HELPER_WIDTH if cols else 0
         self.count = {"add": 0, "denoise": 0, "multiply": 0}
+        self.colors = {}
+        self.frames = {}
+        # rows: layer index -> (y, frame key)
+        self.rows = {}
+        prev_y = prev_kind = None
+        cluster = 0
+        for i, layer in enumerate(plan):
+            if not self._needs_nodes(layer):
+                continue
+            kind = "Compact" if (len(layer.light) > 1 or layer.color is not None) else "Denoise"
+            y = fo_y - FO_FIRST_SOCKET - i * SOCKET_DY + HIDDEN_HALF
+            if prev_y is not None:
+                new_frame = kind != prev_kind or prev_y - y > CLUSTER_GAP
+                y = min(y, prev_y - ROW_STEP - (FRAME_GAP if new_frame else 0))
+                cluster += new_frame
+            self.rows[i] = (y, (kind, cluster))
+            prev_y, prev_kind = y, kind
 
-    def _node(self, kind, idname, label, frame):
-        n = self.tree.nodes.new(idname)
-        if frame not in self.frames:
+    @staticmethod
+    def _needs_nodes(layer):
+        return len(layer.light) > 1 or layer.dn or layer.color is not None
+
+    def _frame(self, key):
+        if key not in self.frames:
+            kind = key[0]
             f = self.tree.nodes.new("NodeFrame")
-            f.label = frame
-            _paint(f)
-            self.frames[frame] = f
-        n.parent = self.frames[frame]
+            f.label = kind
+            f.use_custom_color = True
+            f.color = self.colors.setdefault(kind, random_color())   # one hue per kind
+            self.frames[key] = f
+        return self.frames[key]
+
+    def _node(self, row, kind, idname, label):
+        y, key = row
+        n = self.tree.nodes.new(idname)
+        n.parent = self._frame(key)
         n.label = label
         n.hide = True
-        n.location = (self.x0 + self.cols[kind] * COLUMN, self.y0 - self.row * ROW_STEP)
+        n.width = HELPER_WIDTH
+        n.location = (self.x0 + self.cols[kind] * COLUMN, y)
         self.count[kind] += 1
         return n
 
-    def _mix(self, kind, blend, a, b, label):
-        m = self._node(kind, "ShaderNodeMix", label, "Compact")
+    def _mix(self, row, kind, blend, a, b, label):
+        m = self._node(row, kind, "ShaderNodeMix", label)
         m.data_type = "RGBA"
         m.blend_type = blend
         m.clamp_result = False
@@ -209,22 +244,22 @@ class _Graph:
         self.tree.links.new(b, _socket(m.inputs, "B_Color"))
         return _socket(m.outputs, "Result_Color")
 
-    def source(self, layer, guides):
-        """The output socket that feeds this layer."""
+    def source(self, index, layer, guides):
+        """The output socket that feeds layer number `index`."""
         src = layer.light[0]
-        if len(layer.light) == 1 and not layer.dn and layer.color is None:
+        row = self.rows.get(index)
+        if row is None:
             return src
         for extra in layer.light[1:]:
-            src = self._mix("add", "ADD", src, extra, f"{layer.name} (light)")
+            src = self._mix(row, "add", "ADD", src, extra, f"{layer.name} light")
         if layer.dn:
-            d = self._node("denoise", "CompositorNodeDenoise", f"Denoise {layer.name}", "Denoise")
+            d = self._node(row, "denoise", "CompositorNodeDenoise", f"Denoise {layer.name}")
             self.tree.links.new(src, d.inputs["Image"])
             for guide, inp in guides:
                 self.tree.links.new(guide, d.inputs[inp])
             src = d.outputs["Image"]
         if layer.color is not None:
-            src = self._mix("multiply", "MULTIPLY", src, layer.color, layer.name)
-        self.row += 1
+            src = self._mix(row, "multiply", "MULTIPLY", src, layer.color, f"{layer.name} x color")
         return src
 
 
@@ -249,7 +284,7 @@ def build(context, tree, rl, prefs, denoise, file_name=None, compact=False):
         msgs.append(f"{rl.layer}: turned on the Denoising Data passes (Denoise guides)")
 
     plan = plan_layers(prefs, rl, vl, denoise, compact)
-    graph = _Graph(tree, rl, plan)
+    graph = _Graph(tree, rl, plan, rl.location.y)
     guides = [(o, inp) for o, inp in ((rl.outputs.get(GUIDE_ALBEDO), "Albedo"),
                                       (rl.outputs.get(GUIDE_NORMAL), "Normal"))
               if o is not None and o.enabled]
@@ -258,14 +293,14 @@ def build(context, tree, rl, prefs, denoise, file_name=None, compact=False):
     fo.label = FILE_OUTPUT_LABEL
     fo.width = FILE_OUTPUT_WIDTH
     _paint(fo)
-    fo.location = (graph.x0 + (graph.width + 40 if graph.width else 0), rl.location.y)
+    fo.location = (graph.x0 + (graph.width + GAP if graph.width else 0), rl.location.y)
     apply_output_settings(prefs, fo, file_name)
     fo.file_output_items.clear()
 
-    for layer in plan:
+    for i, layer in enumerate(plan):
         item = fo.file_output_items.new(layer.stype, layer.name)
         dst = fo.inputs.get(item.name)   # item.name: Blender may have made it unique
-        tree.links.new(graph.source(layer, guides), dst)
+        tree.links.new(graph.source(i, layer, guides), dst)
     if graph.count["denoise"]:
         msgs.append(f"{rl.layer}: {graph.count['denoise']} layer(s) denoised")
     return fo, msgs

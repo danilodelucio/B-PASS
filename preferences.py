@@ -325,6 +325,8 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
     def draw_names(self, col):
         col.label(text="Layer name of each render pass on the File Output node.")
         col.label(text="Shader AOVs and Light Groups keep the names you gave them.")
+        col.operator("wm.url_open", text="Blender Manual: Render Passes", icon="HELP").url = \
+            "https://docs.blender.org/manual/en/latest/render/layers/passes.html"
         for gid, label in GROUPS:
             sub = _section(col, self, "show_" + gid.lower(), label)
             if not sub:
