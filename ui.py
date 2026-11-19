@@ -113,14 +113,10 @@ class BPAS_PT_panel(bpy.types.Panel):
         row.scale_y = 1.5
         row.operator(BPAS_OT_create_file_output.bl_idname, icon="OUTPUT")
         layout.separator(type="LINE")
-        layout.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
-        foot = layout.column(align=True)
-        foot.active = False   # dimmed, still clickable
-        for text, icon, url in ((MANUAL_TEXT, "HELP", MANUAL_URL),
-                                ("Open BPAS GitHub page", "URL", GITHUB_URL)):
-            row = foot.row()
-            row.alignment = "LEFT"
-            row.operator("wm.url_open", text=text, icon=icon, emboss=False).url = url
+        col = layout.column()
+        col.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
+        col.operator("wm.url_open", text=MANUAL_TEXT, icon="HELP").url = MANUAL_URL
+        col.operator("wm.url_open", text="Open BPAS GitHub page", icon="URL").url = GITHUB_URL
 
 
 classes = (BPAS_OT_create_file_output, BPAS_OT_open_preferences, BPAS_PT_panel)
