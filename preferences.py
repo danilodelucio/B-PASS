@@ -11,7 +11,7 @@ import bpy
 from bpy_extras.io_utils import ExportHelper, ImportHelper
 
 from . import formats
-from .passes import COMPACT, GROUPS, LIGHT_SUBS, PASSES, compact_id, denoise_id, prop_id
+from .passes import COMPACT, GROUPS, LIGHT_SUBS, MANUAL_TEXT, MANUAL_URL, PASSES, compact_id, denoise_id, prop_id
 
 SETTINGS_KIND = "bpas_settings"
 SETTINGS_VERSION = 1
@@ -278,6 +278,7 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
         row = layout.row(align=True)
         row.operator(BPAS_OT_import_settings.bl_idname, icon="IMPORT")
         row.operator(BPAS_OT_export_settings.bl_idname, icon="EXPORT")
+        layout.operator("wm.url_open", text=MANUAL_TEXT, icon="HELP").url = MANUAL_URL
         col = _section(layout, self, "show_output", "Output")
         if col:
             self.draw_output(col)
@@ -325,8 +326,6 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
     def draw_names(self, col):
         col.label(text="Layer name of each render pass on the File Output node.")
         col.label(text="Shader AOVs and Light Groups keep the names you gave them.")
-        col.operator("wm.url_open", text="Blender Manual: Render Passes", icon="HELP").url = \
-            "https://docs.blender.org/manual/en/latest/render/layers/passes.html"
         for gid, label in GROUPS:
             sub = _section(col, self, "show_" + gid.lower(), label)
             if not sub:

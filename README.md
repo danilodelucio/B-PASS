@@ -2,7 +2,7 @@
 
 Render passes / AOVs to a File Output node, with custom layer names and denoise.
 Blender 5.0+ (developed on 5.3). Work in progress, private.
-Passes reference: [Blender Manual: Render Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html).
+Passes reference: [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining).
 
 ## Use
 1. **Edit > Preferences > Add-ons > Blender Passes Auto Setup** (once):

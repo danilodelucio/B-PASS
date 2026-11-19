@@ -11,6 +11,10 @@
 
 from collections import namedtuple
 
+# Blender manual: how the passes combine back into the beauty.
+MANUAL_URL = "https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining"
+MANUAL_TEXT = "Blender Manual: Combining Passes"
+
 GROUPS = (
     ("MAIN", "Main"),
     ("DATA", "Data"),

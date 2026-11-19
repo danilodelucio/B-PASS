@@ -3,10 +3,10 @@
 import bpy
 
 from . import setup
+from .passes import MANUAL_TEXT, MANUAL_URL
 from .preferences import get_prefs
 
 GITHUB_URL = "https://github.com/danilodelucio/BPAS_BlenderPassesAutoSetup"
-MANUAL_URL = "https://docs.blender.org/manual/en/latest/render/layers/passes.html"
 
 
 def _compositor_tree(context):
@@ -84,7 +84,7 @@ class BPAS_OT_open_preferences(bpy.types.Operator):
 
 
 class BPAS_PT_panel(bpy.types.Panel):
-    bl_label = "Blender Passes Auto Setup"
+    bl_label = "BPAS - Blender Passes Auto Setup"
     bl_idname = "BPAS_PT_panel"
     bl_space_type = "NODE_EDITOR"
     bl_region_type = "UI"
@@ -112,12 +112,11 @@ class BPAS_PT_panel(bpy.types.Panel):
         row = col.row()
         row.scale_y = 1.5
         row.operator(BPAS_OT_create_file_output.bl_idname, icon="OUTPUT")
-        col.separator()
-        col.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
-        layout.separator()
+        layout.separator(type="LINE")
+        layout.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
         foot = layout.column(align=True)
         foot.active = False   # dimmed, still clickable
-        for text, icon, url in (("Blender Manual: Render Passes", "HELP", MANUAL_URL),
+        for text, icon, url in ((MANUAL_TEXT, "HELP", MANUAL_URL),
                                 ("Open BPAS GitHub page", "URL", GITHUB_URL)):
             row = foot.row()
             row.alignment = "LEFT"
