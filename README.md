@@ -11,14 +11,17 @@ Blender 5.0+ (developed on 5.3). Work in progress, private.
      (Follow Scene / Override: color space for EXR, display / view / look / exposure /
      gamma for the others). Defaults = the reference template (`//output/{blend_name}`,
      `{blend_name}.####`, Multi-Layer EXR, Float (Full), PIZ, Follow Scene).
-   - **Layer Names**: the layer name of every render pass, by group, plus which Light
-     passes Denoise touches (icon toggle per pass, and Light Groups).
+   - **Layer Names**: the layer name of every render pass, by group (Light split into
+     Diffuse / Glossy / Transmission / Volume / Other, as in the View Layer panel), which
+     Light passes Denoise touches (icon toggle per pass, and Light Groups), and the
+     names of the Compact layers.
 2. In the Compositor, select one or more **Render Layers** nodes, press **N** > tab **BPAS**,
-   tick **Denoise** if wanted, press **Create File Output**.
+   pick **Standard** or **Compact**, tick **Denoise** if wanted (Cycles only), press
+   **Create File Output**.
 
 ## What it builds
-- One File Output per selected Render Layers node (label = view layer), one layer per
-  **enabled** output, in socket order. Several Render Layers: each file name gets
+- One File Output per selected Render Layers node (label "BPAS - File Output", a random
+  hue at saturation / value 0.3), one layer per **enabled** output, in socket order. Several Render Layers: each file name gets
   `_<view layer>` before the frame number so they never overwrite each other.
 - Known passes get the names from the preferences. **Shader AOVs, Light Groups** and
   any unknown output keep their socket name.
@@ -26,6 +29,22 @@ Blender 5.0+ (developed on 5.3). Work in progress, private.
 - **Denoise** (Cycles only): one Denoise node per ticked Light pass (and Light Groups),
   with Denoising Albedo / Normal as guides, inside a "Denoise" frame. Turns on the
   view layer's Denoising Data passes when they are off. Eevee: skipped with a message.
+
+## Standard / Compact
+- **Standard**: the passes the view layer has enabled, one layer each.
+- **Compact** (Cycles, Eevee): turns on the Light passes, then merges them:
+  | Layer | Cycles | Eevee |
+  |---|---|---|
+  | diffuse_light | Diffuse Direct + Indirect | Diffuse Light |
+  | diffuse_albedo | Diffuse Color | Diffuse Color |
+  | reflection | (Glossy Direct + Indirect) x Glossy Color | Specular Light x Color |
+  | refraction | (Transmission Direct + Indirect) x Transmission Color | - |
+  | volume | Volume Direct + Indirect | Volume Light |
+
+  The merged passes leave the File Output; everything else stays as in Standard.
+  Helper Mix nodes go in a "Compact" frame. With Denoise, the light sum is denoised
+  before the color multiply (a layer is denoised when any of its light passes is
+  ticked in the preferences).
 
 ## Layout
 | File | What |

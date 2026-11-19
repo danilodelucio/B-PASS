@@ -48,11 +48,12 @@ class BPAS_OT_create_file_output(bpy.types.Operator):
         rls = _selected_render_layers(tree)
         prefs = get_prefs(context)
         denoise = context.scene.bpas_denoise
+        compact = context.scene.bpas_setup == "COMPACT"
         many = len(rls) > 1
         created = []
         for rl in rls:
             fo, msgs = setup.build(context, tree, rl, prefs, denoise,
-                                   _file_name_for(prefs.file_name, rl.layer, many))
+                                   _file_name_for(prefs.file_name, rl.layer, many), compact)
             created.append(fo)
             for m in msgs:
                 self.report({"INFO"}, m)
@@ -96,7 +97,13 @@ class BPAS_PT_panel(bpy.types.Panel):
         col = layout.column()
         col.label(text=f"Render Layers selected: {n}" if n else "Select a Render Layers node",
                   icon="RENDERLAYERS" if n else "INFO")
-        col.prop(context.scene, "bpas_denoise")
+        col.row().prop(context.scene, "bpas_setup", expand=True)
+        row = col.row()
+        row.prop(context.scene, "bpas_denoise")
+        hint = row.row()
+        hint.alignment = "RIGHT"
+        hint.enabled = False
+        hint.label(text="Cycles only")
         row = col.row()
         row.scale_y = 1.5
         row.operator(BPAS_OT_create_file_output.bl_idname, icon="OUTPUT")
@@ -119,5 +126,15 @@ def register_props():
         default=False)
 
 
+    bpy.types.Scene.bpas_setup = bpy.props.EnumProperty(
+        name="Setup",
+        items=(("STANDARD", "Standard", "One layer per pass the view layer has enabled"),
+               ("COMPACT", "Compact",
+                "Turn on the Light passes and merge them: diffuse light, diffuse albedo, "
+                "reflection, refraction (Cycles), volume. Cycles and Eevee")),
+        default="STANDARD")
+
+
 def unregister_props():
+    del bpy.types.Scene.bpas_setup
     del bpy.types.Scene.bpas_denoise

@@ -8,7 +8,7 @@
 import bpy
 
 from . import formats
-from .passes import GROUPS, PASSES, denoise_id, prop_id
+from .passes import COMPACT, GROUPS, LIGHT_SUBS, PASSES, compact_id, denoise_id, prop_id
 
 # Dynamic enum items must stay referenced while Blender shows them.
 _items_keep = {}
@@ -61,8 +61,11 @@ def _annotations():
     P = bpy.props
     ann = {
         # ---- Output (defaults from the reference template)
+        # PATH_SUPPORTS_BLEND_RELATIVE: without it Blender paints a "//" path red
+        # (preferences belong to no .blend file, so it assumes "//" cannot resolve).
         "directory": P.StringProperty(
             name="Directory", subtype="DIR_PATH", default="//output/{blend_name}",
+            options={"PATH_SUPPORTS_BLEND_RELATIVE"},
             description="Folder the File Output node writes to (path templates such as {blend_name} work)"),
         "file_name": P.StringProperty(
             name="File Name", default="{blend_name}.####",
@@ -113,13 +116,16 @@ def _annotations():
         "Look", "look_s", default="None", values=lambda s: formats.looks(s.value("view")),
         label=lambda s, v: v.split(" - ", 1)[1] if " - " in v else v)
     ann["colorspace"] = _dyn_enum("Color Space", "colorspace_s", default="Linear Rec.709", values=lambda s: formats.colorspaces())
-    for socket, default, group, dn in PASSES:
-        ann[prop_id(socket)] = P.StringProperty(
-            name=socket, default=default, description=f'Layer name for the "{socket}" pass')
-        if group == "LIGHT":
-            ann[denoise_id(socket)] = P.BoolProperty(
-                name="Denoise", default=dn, description=f'The Denoise option denoises "{socket}"')
-    for gid, _label in GROUPS:
+    for p in PASSES:
+        ann[prop_id(p.socket)] = P.StringProperty(
+            name=p.socket, default=p.default, description=f'Layer name for the "{p.socket}" pass')
+        if p.group == "LIGHT":
+            ann[denoise_id(p.socket)] = P.BoolProperty(
+                name="Denoise", default=p.denoise, description=f'The Denoise option denoises "{p.socket}"')
+    for c in COMPACT:
+        ann[compact_id(c.key)] = P.StringProperty(
+            name=c.label, default=c.default, description=f'Layer name for the Compact "{c.label}" layer')
+    for gid in (*(g for g, _l in GROUPS), "COMPACT"):
         ann["show_" + gid.lower()] = P.BoolProperty(name="Show", default=(gid == "MAIN"))
     return ann
 
@@ -133,10 +139,12 @@ class BPAS_OT_reset_names(bpy.types.Operator):
 
     def execute(self, context):
         prefs = get_prefs(context)
-        for socket, _default, group, _dn in PASSES:
-            prefs.property_unset(prop_id(socket))
-            if group == "LIGHT":
-                prefs.property_unset(denoise_id(socket))
+        for p in PASSES:
+            prefs.property_unset(prop_id(p.socket))
+            if p.group == "LIGHT":
+                prefs.property_unset(denoise_id(p.socket))
+        for c in COMPACT:
+            prefs.property_unset(compact_id(c.key))
         prefs.property_unset("denoise_lightgroups")
         return {"FINISHED"}
 
@@ -179,6 +187,9 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
     def name_of(self, socket):
         """The layer name set for a socket (falls back to the socket name)."""
         return getattr(self, prop_id(socket), "") or socket
+
+    def compact_name(self, key):
+        return getattr(self, compact_id(key), "") or key
 
     def denoises(self, socket):
         return bool(getattr(self, denoise_id(socket), False))
@@ -238,22 +249,47 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
             if not sub:
                 continue
             if gid == "LIGHT":
-                sub.label(text="Tick the passes the Denoise option should denoise.", icon="INFO")
-            for socket, _default, group, _dn in PASSES:
-                if group != gid:
-                    continue
-                row = sub.row(align=True)
-                split = row.split(factor=0.35)
-                split.label(text=socket)
-                split.prop(self, prop_id(socket), text="")
-                if group == "LIGHT":
-                    row.prop(self, denoise_id(socket), text="", icon="SHADERFX")
-            if gid == "LIGHT":
-                sub.prop(self, "denoise_lightgroups")
+                self.draw_light(sub)
+                continue
+            for p in PASSES:
+                if p.group == gid:
+                    self.draw_row(sub, p)
             if gid == "CRYPTO":
                 sub.label(text="Sockets 00/01/02 get the name plus the number.")
+        sub = _section(col, self, "show_compact", "Compact Setup")
+        if sub:
+            sub.label(text="Layers the Compact setup merges the Light passes into.")
+            for c in COMPACT:
+                row = sub.row().split(factor=0.35)
+                row.label(text=c.label)
+                row.prop(self, compact_id(c.key), text="")
         col.separator()
         col.operator(BPAS_OT_reset_names.bl_idname, icon="LOOP_BACK")
+
+    def draw_row(self, layout, p):
+        row = layout.row(align=True)
+        split = row.split(factor=0.35)
+        split.label(text=p.label)
+        split.prop(self, prop_id(p.socket), text="")
+        if p.group == "LIGHT":
+            row.prop(self, denoise_id(p.socket), text="", icon="SHADERFX")
+
+    def draw_light(self, layout):
+        layout.label(text="Tick the passes the Denoise option should denoise.", icon="INFO")
+        for sid, title, note in LIGHT_SUBS:
+            head = layout.row()
+            head.label(text=title)
+            if note:
+                hint = head.row()
+                hint.alignment = "RIGHT"
+                hint.enabled = False
+                hint.label(text=note)
+            box = layout.column(align=True)
+            for p in PASSES:
+                if p.sub == sid:
+                    self.draw_row(box, p)
+            layout.separator(factor=0.5)
+        layout.prop(self, "denoise_lightgroups")
 
 
 def get_prefs(context=None):
