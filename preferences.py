@@ -1,37 +1,166 @@
-# Add-on preferences: the output name of every render pass, set once and used
-# by every setup. Shown under Edit > Preferences > Add-ons > Blender Passes
-# Auto Setup (saved with the user preferences).
+# Add-on preferences (Edit > Preferences > Add-ons > Blender Passes Auto Setup),
+# set once and used by every setup:
+#   * Output: the File Output node's own settings (directory, file name, format,
+#     color depth, codec, color management), laid out like the node's panel.
+#   * Layer Names: the File Output layer name of every render pass, and which
+#     Light passes the Denoise option touches.
 
 import bpy
 
-from .passes import GROUPS, PASSES, prop_id
+from . import formats
+from .passes import GROUPS, PASSES, denoise_id, prop_id
+
+# Dynamic enum items must stay referenced while Blender shows them.
+_items_keep = {}
+
+
+def _dyn_enum(name, store, values, label=None, description="", default=None):
+    """An enum whose choices depend on other settings (color depth on the file
+    format, view on the display...). The value lives in the string property
+    `store`; a stored value the current choices lack reads as the default when
+    that is a choice, else the last choice."""
+
+    def items(self, _context):
+        vals = values(self)
+        out = [(v, label(self, v) if label else v, "", i) for i, v in enumerate(vals)]
+        _items_keep[store] = out
+        return out
+
+    def get(self):
+        vals = values(self)
+        cur = getattr(self, store)
+        if cur in vals:
+            return vals.index(cur)
+        return vals.index(default) if default in vals else len(vals) - 1
+
+    def set_(self, index):
+        vals = values(self)
+        if 0 <= index < len(vals):
+            setattr(self, store, vals[index])
+
+    return bpy.props.EnumProperty(name=name, description=description, items=items, get=get, set=set_)
+
+
+def _file_format_items():
+    names = {i: (n, d) for i, n, d in formats.rna_items(bpy.types.ImageFormatSettings, "file_format")}
+    return [(f, names.get(f, (f, ""))[0], names.get(f, (f, ""))[1]) for f in formats.IMAGE_FORMATS]
+
+
+def _tiff_items():
+    return formats.rna_items(bpy.types.ImageFormatSettings, "tiff_codec")
+
+
+OUTPUT_PROPS = (
+    "directory", "file_name", "save_as_render", "media_type", "file_format",
+    "color_mode_s", "color_depth_s", "exr_codec_s", "quality", "compression", "tiff_codec",
+    "color_management", "display_s", "view_s", "look_s", "exposure", "gamma", "colorspace_s",
+)
 
 
 def _annotations():
-    ann = {}
-    for socket, default, _group in PASSES:
-        ann[prop_id(socket)] = bpy.props.StringProperty(
-            name=socket,
-            description=f'Output name for the "{socket}" pass',
-            default=default,
-        )
+    P = bpy.props
+    ann = {
+        # ---- Output (defaults from the reference template)
+        "directory": P.StringProperty(
+            name="Directory", subtype="DIR_PATH", default="//output/{blend_name}",
+            description="Folder the File Output node writes to (path templates such as {blend_name} work)"),
+        "file_name": P.StringProperty(
+            name="File Name", default="{blend_name}.####",
+            description="File name of the File Output node (#### = frame number). "
+                        "With several Render Layers selected, each view layer name is added to it"),
+        "save_as_render": P.BoolProperty(
+            name="Save as Render", default=True,
+            description="Apply the render color management (view transform, look) to the saved images"),
+        "media_type": P.EnumProperty(
+            name="Media Type", default="MULTI_LAYER_IMAGE",
+            items=(("IMAGE", "Image", "One image file per pass"),
+                   ("MULTI_LAYER_IMAGE", "Multi-Layer EXR", "Every pass as a layer of one OpenEXR file"))),
+        "file_format": P.EnumProperty(name="File Format", items=_file_format_items(), default="OPEN_EXR"),
+        "color_mode_s": P.StringProperty(default="RGBA", options={"HIDDEN"}),
+        "color_depth_s": P.StringProperty(default="32", options={"HIDDEN"}),
+        "exr_codec_s": P.StringProperty(default="PIZ", options={"HIDDEN"}),
+        "quality": P.IntProperty(name="Quality", default=90, min=0, max=100, subtype="PERCENTAGE"),
+        "compression": P.IntProperty(name="Compression", default=15, min=0, max=100, subtype="PERCENTAGE"),
+        "tiff_codec": P.EnumProperty(name="Compression", items=_tiff_items(), default="DEFLATE"),
+        "color_management": P.EnumProperty(
+            name="Color Management", default="FOLLOW_SCENE",
+            items=(("FOLLOW_SCENE", "Follow Scene", "Use the scene's color management"),
+                   ("OVERRIDE", "Override", "Use the settings below"))),
+        "display_s": P.StringProperty(default="sRGB", options={"HIDDEN"}),
+        "view_s": P.StringProperty(default="Standard", options={"HIDDEN"}),
+        "look_s": P.StringProperty(default="None", options={"HIDDEN"}),
+        "exposure": P.FloatProperty(name="Exposure", default=0.0, soft_min=-10, soft_max=10),
+        "gamma": P.FloatProperty(name="Gamma", default=1.0, min=0.0, soft_max=5),
+        "colorspace_s": P.StringProperty(default="Linear Rec.709", options={"HIDDEN"}),
+        # ---- Layer names
+        "denoise_lightgroups": P.BoolProperty(
+            name="Denoise Light Groups", default=True,
+            description="The Denoise option also denoises the Light Group passes"),
+        # ---- Collapsed / expanded boxes
+        "show_output": P.BoolProperty(name="Output", default=True),
+        "show_names": P.BoolProperty(name="Layer Names", default=True),
+    }
+    ann["color_mode"] = _dyn_enum(
+        "Color", "color_mode_s", default="RGBA", values=lambda s: formats.modes(s.effective_format()))
+    ann["color_depth"] = _dyn_enum(
+        "Color Depth", "color_depth_s", default="32", values=lambda s: formats.depths(s.effective_format()),
+        label=lambda s, v: formats.depth_label(s.effective_format(), v))
+    ann["exr_codec"] = _dyn_enum(
+        "Codec", "exr_codec_s", default="PIZ", values=lambda s: formats.codecs(s.value("color_depth")))
+    ann["display"] = _dyn_enum("Display", "display_s", default="sRGB", values=lambda s: formats.displays())
+    ann["view"] = _dyn_enum("View", "view_s", default="Standard", values=lambda s: formats.views(s.value("display")))
+    ann["look"] = _dyn_enum(
+        "Look", "look_s", default="None", values=lambda s: formats.looks(s.value("view")),
+        label=lambda s, v: v.split(" - ", 1)[1] if " - " in v else v)
+    ann["colorspace"] = _dyn_enum("Color Space", "colorspace_s", default="Linear Rec.709", values=lambda s: formats.colorspaces())
+    for socket, default, group, dn in PASSES:
+        ann[prop_id(socket)] = P.StringProperty(
+            name=socket, default=default, description=f'Layer name for the "{socket}" pass')
+        if group == "LIGHT":
+            ann[denoise_id(socket)] = P.BoolProperty(
+                name="Denoise", default=dn, description=f'The Denoise option denoises "{socket}"')
     for gid, _label in GROUPS:
-        ann["show_" + gid.lower()] = bpy.props.BoolProperty(name="Show", default=(gid == "MAIN"))
+        ann["show_" + gid.lower()] = P.BoolProperty(name="Show", default=(gid == "MAIN"))
     return ann
 
 
 class BPAS_OT_reset_names(bpy.types.Operator):
-    """Set every pass name back to its default"""
+    """Set every layer name and denoise choice back to its default"""
 
     bl_idname = "bpas.reset_names"
-    bl_label = "Reset Names"
+    bl_label = "Reset Layer Names"
     bl_options = {"INTERNAL"}
 
     def execute(self, context):
-        prefs = context.preferences.addons[__package__].preferences
-        for socket, _default, _group in PASSES:
+        prefs = get_prefs(context)
+        for socket, _default, group, _dn in PASSES:
             prefs.property_unset(prop_id(socket))
+            if group == "LIGHT":
+                prefs.property_unset(denoise_id(socket))
+        prefs.property_unset("denoise_lightgroups")
         return {"FINISHED"}
+
+
+class BPAS_OT_reset_output(bpy.types.Operator):
+    """Set the output settings back to their defaults"""
+
+    bl_idname = "bpas.reset_output"
+    bl_label = "Reset Output Settings"
+    bl_options = {"INTERNAL"}
+
+    def execute(self, context):
+        prefs = get_prefs(context)
+        for name in OUTPUT_PROPS:
+            prefs.property_unset(name)
+        return {"FINISHED"}
+
+
+def _section(layout, owner, show_prop, text):
+    """A collapsible box; returns its column, or None when collapsed."""
+    box = layout.box()
+    shown = getattr(owner, show_prop)
+    box.prop(owner, show_prop, text=text, emboss=False, icon="DOWNARROW_HLT" if shown else "RIGHTARROW")
+    return box.column() if shown else None
 
 
 class BPAS_Preferences(bpy.types.AddonPreferences):
@@ -39,26 +168,97 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
 
     __annotations__ = _annotations()
 
+    # ---- resolved values (what the File Output node gets)
+    def effective_format(self):
+        return formats.MULTILAYER if self.media_type == "MULTI_LAYER_IMAGE" else self.file_format
+
+    def value(self, name):
+        """The current value of a dynamic enum ('color_depth', 'view'...)."""
+        return getattr(self, name)
+
     def name_of(self, socket):
-        """The output name set for a socket (falls back to the socket name)."""
+        """The layer name set for a socket (falls back to the socket name)."""
         return getattr(self, prop_id(socket), "") or socket
 
+    def denoises(self, socket):
+        return bool(getattr(self, denoise_id(socket), False))
+
+    # ---- UI
     def draw(self, context):
         layout = self.layout
-        layout.label(text="Output names used on the File Output node, per render pass.")
+        col = _section(layout, self, "show_output", "Output")
+        if col:
+            self.draw_output(col)
+        col = _section(layout, self, "show_names", "Layer Names")
+        if col:
+            self.draw_names(col)
+
+    def draw_output(self, col):
+        col.use_property_split = True
+        col.use_property_decorate = False
+        col.prop(self, "directory")
+        col.prop(self, "file_name")
+        col.prop(self, "save_as_render")
+        col.separator()
+        fmt = self.effective_format()
+        col.row().prop(self, "media_type", expand=True)
+        if self.media_type == "IMAGE":
+            col.prop(self, "file_format")
+        if fmt != formats.MULTILAYER:
+            col.row().prop(self, "color_mode", expand=True)
+        if len(formats.depths(fmt)) > 1:
+            col.row().prop(self, "color_depth", expand=True)
+        if formats.is_exr(fmt):
+            col.prop(self, "exr_codec")
+        if fmt in formats.QUALITY_FORMATS:
+            col.prop(self, "quality")
+        if fmt == "PNG":
+            col.prop(self, "compression")
+        if fmt == "TIFF":
+            col.prop(self, "tiff_codec")
+        col.separator()
+        col.row().prop(self, "color_management", expand=True)
+        if self.color_management == "OVERRIDE":
+            if fmt in formats.LINEAR_FORMATS:
+                col.prop(self, "colorspace")
+            else:
+                col.prop(self, "display")
+                col.prop(self, "view")
+                col.prop(self, "look")
+                col.prop(self, "exposure")
+                col.prop(self, "gamma")
+        col.separator()
+        col.operator(BPAS_OT_reset_output.bl_idname, icon="LOOP_BACK")
+
+    def draw_names(self, col):
+        col.label(text="Layer name of each render pass on the File Output node.")
+        col.label(text="Shader AOVs and Light Groups keep the names you gave them.")
         for gid, label in GROUPS:
-            show = "show_" + gid.lower()
-            box = layout.box()
-            row = box.row()
-            row.prop(self, show, text=label, emboss=False,
-                     icon="TRIA_DOWN" if getattr(self, show) else "TRIA_RIGHT")
-            if not getattr(self, show):
+            sub = _section(col, self, "show_" + gid.lower(), label)
+            if not sub:
                 continue
-            col = box.column(align=True)
-            for socket, _default, group in PASSES:
-                if group == gid:
-                    col.prop(self, prop_id(socket))
-        layout.operator(BPAS_OT_reset_names.bl_idname, icon="LOOP_BACK")
+            if gid == "LIGHT":
+                sub.label(text="Tick the passes the Denoise option should denoise.", icon="INFO")
+            for socket, _default, group, _dn in PASSES:
+                if group != gid:
+                    continue
+                row = sub.row(align=True)
+                split = row.split(factor=0.35)
+                split.label(text=socket)
+                split.prop(self, prop_id(socket), text="")
+                if group == "LIGHT":
+                    row.prop(self, denoise_id(socket), text="", icon="SHADERFX")
+            if gid == "LIGHT":
+                sub.prop(self, "denoise_lightgroups")
+            if gid == "CRYPTO":
+                sub.label(text="Sockets 00/01/02 get the name plus the number.")
+        col.separator()
+        col.operator(BPAS_OT_reset_names.bl_idname, icon="LOOP_BACK")
 
 
-classes = (BPAS_OT_reset_names, BPAS_Preferences)
+def get_prefs(context=None):
+    context = context or bpy.context
+    return context.preferences.addons[__package__].preferences
+
+
+classes = (BPAS_OT_reset_names, BPAS_OT_reset_output, BPAS_Preferences)
