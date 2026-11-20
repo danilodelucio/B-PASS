@@ -14,16 +14,28 @@ Passes reference: [Blender Manual: Combining Passes](https://docs.blender.org/ma
      `{blend_name}.####`, Multi-Layer EXR, Float (Full), PIZ, Follow Scene).
    - **Import / Export Settings**: everything above to / from a JSON file.
    - **Layer Names**: the layer name of every render pass, by group (Light split into
-     Diffuse / Glossy / Transmission / Volume / Other, as in the View Layer panel), which
-     Light passes Denoise touches (icon toggle per pass, and Light Groups), and the
-     names of the Compact layers.
+     Diffuse / Glossy-Specular / Transmission / Volume / Other, as in the View Layer panel),
+     and per pass two icon toggles:
+     - **Auto Connect** (link icon): the pass goes to the File Output when the view layer
+       has it enabled. On by default, off for the whole **Denoising Data** group (Cycles
+       turns all of it on at once; the Denoise option still uses its Albedo / Normal
+       guides straight from the Render Layers node).
+     - **Denoise** (Light passes, and Light Groups): what the Denoise option touches.
+
+     Plus the names of the Compact layers.
+   - **Eevee names**: Eevee reuses the Cycles sockets (Diffuse Direct, Glossy Direct /
+     Color, Volume Direct) but Blender's panel and the manual call them Diffuse Light,
+     Specular Light / Color and Volume Light, so those get their own layer names
+     (`diffuse_light`, `specular_light`, `specular_color`, `volume_light`), used when the
+     scene renders with Eevee.
 2. In the Compositor, select one or more **Render Layers** nodes, press **N** > tab **BPAS**,
    pick **Standard** or **Compact**, tick **Denoise** if wanted (Cycles only), press
-   **Create File Output**.
+   **Create File Output**. **Open BPAS Settings** jumps to the preferences.
 
 ## What it builds
 - One File Output per selected Render Layers node (label "BPAS - File Output", a random
-  hue at saturation / value 0.3), one layer per **enabled** output, in socket order. Several Render Layers: each file name gets
+  hue at saturation / value 0.3), one layer per **enabled** output with Auto Connect on,
+  in socket order. Several Render Layers: each file name gets
   `_<view layer>` before the frame number so they never overwrite each other.
 - Known passes get the names from the preferences. **Shader AOVs** and any unknown
   output keep their socket name; **Light Groups** get the group name (no `Combined_`).

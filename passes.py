@@ -27,7 +27,7 @@ GROUPS = (
 # An engine in parentheses: only that engine has those passes.
 LIGHT_SUBS = (
     ("DIFFUSE", "Diffuse"),
-    ("GLOSSY", "Glossy"),
+    ("GLOSSY", "Glossy (Cycles) / Specular (Eevee)"),
     ("TRANSMISSION", "Transmission (Cycles)"),
     ("VOLUME", "Volume"),
     ("OTHER", "Other"),
@@ -36,12 +36,16 @@ LIGHT_SUBS = (
 # socket: Render Layers output; default: layer name; group / sub: where the
 # preferences list it; denoise: the Denoise option touches it by default (Light
 # only: Color passes are albedo, no noise; Emission / Environment are clean);
-# label: row label in the preferences.
-Pass = namedtuple("Pass", "socket default group sub denoise label")
+# label: row label in the preferences; connect: the pass goes to the File Output
+# by default (off for the Denoising Data group: Cycles turns all of it on at
+# once, and the Denoise option only needs its guides on the Render Layers node);
+# eevee: (row label, default layer name) when Eevee shows the same socket under
+# another name (Blender's View Layer panel and the manual), else None.
+Pass = namedtuple("Pass", "socket default group sub denoise label connect eevee")
 
 
-def _p(socket, default, group, sub="", denoise=False, label=None):
-    return Pass(socket, default, group, sub, denoise, label or socket)
+def _p(socket, default, group, sub="", denoise=False, label=None, connect=True, eevee=None):
+    return Pass(socket, default, group, sub, denoise, label or socket, connect, eevee)
 
 
 PASSES = (
@@ -60,16 +64,20 @@ PASSES = (
     _p("Grease Pencil", "grease_pencil", "DATA"),
     _p("Debug Sample Count", "debug_sample_count", "DATA"),
     # Light
-    _p("Diffuse Direct", "diffuse_direct", "LIGHT", "DIFFUSE", True, "Direct"),
+    _p("Diffuse Direct", "diffuse_direct", "LIGHT", "DIFFUSE", True, "Direct (Cycles)",
+       eevee=("Light (Eevee)", "diffuse_light")),
     _p("Diffuse Indirect", "diffuse_indirect", "LIGHT", "DIFFUSE", True, "Indirect (Cycles)"),
     _p("Diffuse Color", "diffuse_color", "LIGHT", "DIFFUSE", False, "Color"),
-    _p("Glossy Direct", "glossy_direct", "LIGHT", "GLOSSY", True, "Direct"),
+    _p("Glossy Direct", "glossy_direct", "LIGHT", "GLOSSY", True, "Direct (Cycles)",
+       eevee=("Light (Eevee)", "specular_light")),
     _p("Glossy Indirect", "glossy_indirect", "LIGHT", "GLOSSY", True, "Indirect (Cycles)"),
-    _p("Glossy Color", "glossy_color", "LIGHT", "GLOSSY", False, "Color"),
+    _p("Glossy Color", "glossy_color", "LIGHT", "GLOSSY", False, "Color (Cycles)",
+       eevee=("Color (Eevee)", "specular_color")),
     _p("Transmission Direct", "transmission_direct", "LIGHT", "TRANSMISSION", True, "Direct"),
     _p("Transmission Indirect", "transmission_indirect", "LIGHT", "TRANSMISSION", True, "Indirect"),
     _p("Transmission Color", "transmission_color", "LIGHT", "TRANSMISSION", False, "Color"),
-    _p("Volume Direct", "volume_direct", "LIGHT", "VOLUME", True, "Direct"),
+    _p("Volume Direct", "volume_direct", "LIGHT", "VOLUME", True, "Direct (Cycles)",
+       eevee=("Light (Eevee)", "volume_light")),
     _p("Volume Indirect", "volume_indirect", "LIGHT", "VOLUME", True, "Indirect (Cycles)"),
     _p("Emission", "emission", "LIGHT", "OTHER"),
     _p("Environment", "environment", "LIGHT", "OTHER"),
@@ -83,14 +91,14 @@ PASSES = (
     _p("CryptoMaterial", "CryptoMaterial", "CRYPTO"),
     _p("CryptoAsset", "CryptoAsset", "CRYPTO"),
     # Denoising data (Cycles)
-    _p("Noisy Image", "noisy_image", "DENOISE"),
-    _p("Noisy Shadow Catcher", "noisy_shadow_catcher", "DENOISE"),
-    _p("Denoising Albedo", "denoising_albedo", "DENOISE"),
-    _p("Denoising Diffuse Albedo", "denoising_diffuse_albedo", "DENOISE"),
-    _p("Denoising Specular Albedo", "denoising_specular_albedo", "DENOISE"),
-    _p("Denoising Normal", "denoising_normal", "DENOISE"),
-    _p("Denoising Roughness", "denoising_roughness", "DENOISE"),
-    _p("Denoising Depth", "denoising_depth", "DENOISE"),
+    _p("Noisy Image", "noisy_image", "DENOISE", connect=False),
+    _p("Noisy Shadow Catcher", "noisy_shadow_catcher", "DENOISE", connect=False),
+    _p("Denoising Albedo", "denoising_albedo", "DENOISE", connect=False),
+    _p("Denoising Diffuse Albedo", "denoising_diffuse_albedo", "DENOISE", connect=False),
+    _p("Denoising Specular Albedo", "denoising_specular_albedo", "DENOISE", connect=False),
+    _p("Denoising Normal", "denoising_normal", "DENOISE", connect=False),
+    _p("Denoising Roughness", "denoising_roughness", "DENOISE", connect=False),
+    _p("Denoising Depth", "denoising_depth", "DENOISE", connect=False),
 )
 
 BY_SOCKET = {p.socket: p for p in PASSES}
@@ -143,6 +151,20 @@ def prop_id(socket):
 def denoise_id(socket):
     """Denoise toggle for a Light socket ("Diffuse Direct" -> "dn_diffuse_direct")."""
     return "dn_" + socket.lower().replace(" ", "_")
+
+
+def eevee_id(socket):
+    """Eevee name property for a socket ("Glossy Color" -> "ename_glossy_color")."""
+    return "ename_" + socket.lower().replace(" ", "_")
+
+
+def connect_id(socket):
+    """Auto Connect toggle for a socket ("Noisy Image" -> "ac_noisy_image")."""
+    return "ac_" + socket.lower().replace(" ", "_")
+
+
+def is_eevee(engine):
+    return engine.startswith("BLENDER_EEVEE")
 
 
 def compact_id(key):

@@ -71,10 +71,10 @@ class BPAS_OT_create_file_output(bpy.types.Operator):
 
 
 class BPAS_OT_open_preferences(bpy.types.Operator):
-    """Open this add-on's preferences (output settings and layer names)"""
+    """Open this add-on's preferences (output settings, layer names, Auto Connect, denoise)"""
 
     bl_idname = "bpas.open_preferences"
-    bl_label = "Output Settings & Layer Names"
+    bl_label = "Open BPAS Settings"
     bl_options = {"INTERNAL"}
 
     def execute(self, context):
@@ -115,8 +115,8 @@ class BPAS_PT_panel(bpy.types.Panel):
         layout.separator(type="LINE")
         col = layout.column()
         col.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
-        col.operator("wm.url_open", text=MANUAL_TEXT, icon="HELP").url = MANUAL_URL
         col.operator("wm.url_open", text="Open BPAS GitHub page", icon="URL").url = GITHUB_URL
+        col.operator("wm.url_open", text=MANUAL_TEXT, icon="HELP").url = MANUAL_URL
 
 
 classes = (BPAS_OT_create_file_output, BPAS_OT_open_preferences, BPAS_PT_panel)

@@ -129,10 +129,12 @@ def _compact_layers(prefs, rl, denoise):
     return layers
 
 
-def plan_layers(prefs, rl, view_layer, denoise, compact=False):
+def plan_layers(prefs, rl, view_layer, denoise, compact=False, engine=""):
     """The File Output layers for a Render Layers node, in socket order.
     Compact: the Compact layers take the place of the first Light pass they
-    replace, and those passes are left out."""
+    replace, and those passes are left out. Known passes with Auto Connect off
+    are left out too (the Denoise guides come straight from the Render Layers,
+    so they still work)."""
     plan = []
     crypto_done = set()
     compact_done = False
@@ -148,6 +150,8 @@ def plan_layers(prefs, rl, view_layer, denoise, compact=False):
             continue
         base, num = crypto_split(out.name)
         if base:
+            if not prefs.connects(base):
+                continue
             name = prefs.name_of(base)
             if base not in crypto_done and beauty is not None:
                 plan.append(Layer(name, "RGBA", [beauty], None, False))   # the template's beauty layer
@@ -156,8 +160,10 @@ def plan_layers(prefs, rl, view_layer, denoise, compact=False):
             continue
         entry = BY_SOCKET.get(out.name)
         if entry:
+            if not prefs.connects(out.name):
+                continue
             dn = denoise and entry.group == "LIGHT" and prefs.denoises(out.name)
-            plan.append(Layer(prefs.name_of(out.name), stype, [out], None, dn))
+            plan.append(Layer(prefs.name_of(out.name, engine), stype, [out], None, dn))
         elif (group := _lightgroup(view_layer, out.name)) is not None:   # Light Group: its name
             dn = denoise and prefs.denoise_lightgroups
             plan.append(Layer(group, stype, [out], None, dn))
@@ -283,7 +289,7 @@ def build(context, tree, rl, prefs, denoise, file_name=None, compact=False):
         vl.cycles.denoising_store_passes = True   # the Denoise guides (albedo, normal)
         msgs.append(f"{rl.layer}: turned on the Denoising Data passes (Denoise guides)")
 
-    plan = plan_layers(prefs, rl, vl, denoise, compact)
+    plan = plan_layers(prefs, rl, vl, denoise, compact, engine)
     graph = _Graph(tree, rl, plan, rl.location.y)
     guides = [(o, inp) for o, inp in ((rl.outputs.get(GUIDE_ALBEDO), "Albedo"),
                                       (rl.outputs.get(GUIDE_NORMAL), "Normal"))

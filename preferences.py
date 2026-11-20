@@ -2,8 +2,10 @@
 # set once and used by every setup:
 #   * Output: the File Output node's own settings (directory, file name, format,
 #     color depth, codec, color management), laid out like the node's panel.
-#   * Layer Names: the File Output layer name of every render pass, and which
-#     Light passes the Denoise option touches.
+#   * Layer Names: the File Output layer name of every render pass (plus the
+#     Eevee names of the sockets Eevee shows under another name), which passes
+#     go to the File Output (Auto Connect) and which Light passes the Denoise
+#     option touches.
 
 import json
 
@@ -11,7 +13,8 @@ import bpy
 from bpy_extras.io_utils import ExportHelper, ImportHelper
 
 from . import formats
-from .passes import COMPACT, GROUPS, LIGHT_SUBS, MANUAL_TEXT, MANUAL_URL, PASSES, compact_id, denoise_id, prop_id
+from .passes import (COMPACT, GROUPS, LIGHT_SUBS, MANUAL_TEXT, MANUAL_URL, PASSES, compact_id, connect_id,
+                     denoise_id, eevee_id, is_eevee, prop_id)
 
 SETTINGS_KIND = "bpas_settings"
 SETTINGS_VERSION = 1
@@ -127,6 +130,14 @@ def _annotations():
     for p in PASSES:
         ann[prop_id(p.socket)] = P.StringProperty(
             name=p.socket, default=p.default, description=f'Layer name for the "{p.socket}" pass')
+        ann[connect_id(p.socket)] = P.BoolProperty(
+            name="Auto Connect", default=p.connect,
+            description=f'Connect "{p.socket}" to the File Output when the view layer has it enabled. '
+                        "Off: the pass is left out (Denoise still uses the Denoising Data guides)")
+        if p.eevee:
+            ann[eevee_id(p.socket)] = P.StringProperty(
+                name=p.eevee[0], default=p.eevee[1],
+                description=f'Layer name for the "{p.socket}" socket when rendering with Eevee')
         if p.group == "LIGHT":
             ann[denoise_id(p.socket)] = P.BoolProperty(
                 name="Denoise", default=p.denoise, description=f'The Denoise option denoises "{p.socket}"')
@@ -139,7 +150,7 @@ def _annotations():
 
 
 class BPAS_OT_reset_names(bpy.types.Operator):
-    """Set every layer name and denoise choice back to its default"""
+    """Set every layer name, Auto Connect and denoise choice back to its default"""
 
     bl_idname = "bpas.reset_names"
     bl_label = "Reset Layer Names"
@@ -149,6 +160,9 @@ class BPAS_OT_reset_names(bpy.types.Operator):
         prefs = get_prefs(context)
         for p in PASSES:
             prefs.property_unset(prop_id(p.socket))
+            prefs.property_unset(connect_id(p.socket))
+            if p.eevee:
+                prefs.property_unset(eevee_id(p.socket))
             if p.group == "LIGHT":
                 prefs.property_unset(denoise_id(p.socket))
         for c in COMPACT:
@@ -262,9 +276,17 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
         """The current value of a dynamic enum ('color_depth', 'view'...)."""
         return getattr(self, name)
 
-    def name_of(self, socket):
-        """The layer name set for a socket (falls back to the socket name)."""
+    def name_of(self, socket, engine=""):
+        """The layer name set for a socket (falls back to the socket name). With
+        Eevee, the Eevee name when the socket has one."""
+        if is_eevee(engine) and hasattr(self, eevee_id(socket)):
+            name = getattr(self, eevee_id(socket))
+            if name:
+                return name
         return getattr(self, prop_id(socket), "") or socket
+
+    def connects(self, socket):
+        return bool(getattr(self, connect_id(socket), True))
 
     def compact_name(self, key):
         return getattr(self, compact_id(key), "") or key
@@ -326,6 +348,8 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
     def draw_names(self, col):
         col.label(text="Layer name of each render pass on the File Output node.")
         col.label(text="Shader AOVs and Light Groups keep the names you gave them.")
+        col.label(text="Link icon: Auto Connect the pass to the File Output when it is enabled.",
+                  icon="LINKED")
         for gid, label in GROUPS:
             sub = _section(col, self, "show_" + gid.lower(), label)
             if not sub:
@@ -348,23 +372,34 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
         col.separator()
         col.operator(BPAS_OT_reset_names.bl_idname, icon="LOOP_BACK")
 
-    def draw_row(self, layout, p):
+    def draw_row(self, layout, p, eevee=False):
+        """One pass: label, layer name, Auto Connect, Denoise (Light). The Eevee
+        row of a socket shares its toggles; Denoise is Cycles only."""
         row = layout.row(align=True)
         split = row.split(factor=0.35)
-        split.label(text=p.label)
-        split.prop(self, prop_id(p.socket), text="")
+        split.label(text=p.eevee[0] if eevee else p.label)
+        split.prop(self, eevee_id(p.socket) if eevee else prop_id(p.socket), text="")
+        ac = connect_id(p.socket)
+        row.prop(self, ac, text="", icon="LINKED" if getattr(self, ac) else "UNLINKED")
         if p.group == "LIGHT":
-            row.prop(self, denoise_id(p.socket), text="", icon="SHADERFX")
+            if eevee:
+                row.label(text="", icon="BLANK1")
+            else:
+                row.prop(self, denoise_id(p.socket), text="", icon="SHADERFX")
 
     def draw_light(self, layout):
-        layout.label(text="Tick the passes the Denoise option should denoise.", icon="INFO")
+        layout.label(text="Tick the passes the Denoise option should denoise (Cycles).", icon="SHADERFX")
+        layout.label(text="Eevee uses the same passes under its own names (Light, Specular).", icon="INFO")
         for sid, title in LIGHT_SUBS:
             layout.separator(type="LINE")
             layout.label(text=title)
             box = layout.column(align=True)
-            for p in PASSES:
-                if p.sub == sid:
-                    self.draw_row(box, p)
+            subs = [p for p in PASSES if p.sub == sid]
+            for p in subs:
+                self.draw_row(box, p)
+            for p in subs:
+                if p.eevee:
+                    self.draw_row(box, p, eevee=True)
         layout.separator(type="LINE")
         layout.prop(self, "denoise_lightgroups")
 
