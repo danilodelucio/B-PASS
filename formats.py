@@ -78,7 +78,7 @@ def _config():
         if path and os.path.exists(path):
             cfg = OCIO.Config.CreateFromFile(path)
     except Exception as exc:   # no OCIO: the menus fall back to the scene's values
-        print("BPAS: could not read the OCIO config:", exc)
+        print("B-PASS: could not read the OCIO config:", exc)
     _ocio_cache[path] = cfg
     return cfg
 

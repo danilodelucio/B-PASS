@@ -1,4 +1,4 @@
-# The BPAS tab in the Compositor's sidebar (N): Denoise option + Create File Output.
+# The B-PASS tab in the Compositor's sidebar (N): Denoise option + Create File Output.
 
 import bpy
 
@@ -6,7 +6,7 @@ from . import setup
 from .passes import MANUAL_TEXT, MANUAL_URL
 from .preferences import get_prefs
 
-GITHUB_URL = "https://github.com/danilodelucio/BPAS_BlenderPassesAutoSetup"
+GITHUB_URL = "https://github.com/danilodelucio/BPASS"
 
 
 def _compositor_tree(context):
@@ -30,10 +30,10 @@ def _file_name_for(base, layer, many):
     return f"{head}_{layer}{sep}{tail}"
 
 
-class BPAS_OT_create_file_output(bpy.types.Operator):
+class BPASS_OT_create_file_output(bpy.types.Operator):
     """Create a File Output node for each selected Render Layers node, one layer per enabled pass"""
 
-    bl_idname = "bpas.create_file_output"
+    bl_idname = "bpass.create_file_output"
     bl_label = "Create File Output"
     bl_options = {"REGISTER", "UNDO"}
 
@@ -51,8 +51,8 @@ class BPAS_OT_create_file_output(bpy.types.Operator):
         tree = _compositor_tree(context)
         rls = _selected_render_layers(tree)
         prefs = get_prefs(context)
-        denoise = context.scene.bpas_denoise
-        compact = context.scene.bpas_setup == "COMPACT"
+        denoise = context.scene.bpass_denoise
+        compact = context.scene.bpass_setup == "COMPACT"
         many = len(rls) > 1
         created = []
         for rl in rls:
@@ -70,11 +70,11 @@ class BPAS_OT_create_file_output(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BPAS_OT_open_preferences(bpy.types.Operator):
+class BPASS_OT_open_preferences(bpy.types.Operator):
     """Open this add-on's preferences (output settings, layer names, Auto Connect, denoise)"""
 
-    bl_idname = "bpas.open_preferences"
-    bl_label = "Open BPAS Settings"
+    bl_idname = "bpass.open_preferences"
+    bl_label = "Open B-PASS Settings"
     bl_options = {"INTERNAL"}
 
     def execute(self, context):
@@ -83,12 +83,12 @@ class BPAS_OT_open_preferences(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BPAS_PT_panel(bpy.types.Panel):
-    bl_label = "BPAS - Blender Passes Auto Setup"
-    bl_idname = "BPAS_PT_panel"
+class BPASS_PT_panel(bpy.types.Panel):
+    bl_label = "B-PASS - Blender Passes Auto Setup & Save"
+    bl_idname = "BPASS_PT_panel"
     bl_space_type = "NODE_EDITOR"
     bl_region_type = "UI"
-    bl_category = "BPAS"
+    bl_category = "B-PASS"
 
     @classmethod
     def poll(cls, context):
@@ -101,35 +101,35 @@ class BPAS_PT_panel(bpy.types.Panel):
         col = layout.column()
         col.label(text=f"Render Layers selected: {n}" if n else "Select a Render Layers node",
                   icon="RENDERLAYERS" if n else "INFO")
-        col.row().prop(context.scene, "bpas_setup", expand=True)
+        col.row().prop(context.scene, "bpass_setup", expand=True)
         row = col.row()
         row.alignment = "LEFT"
         row.enabled = context.scene.render.engine == "CYCLES"
-        row.prop(context.scene, "bpas_denoise")
+        row.prop(context.scene, "bpass_denoise")
         hint = row.row()
         hint.active = False
         hint.label(text="(Cycles only)")
         row = col.row()
         row.scale_y = 1.5
-        row.operator(BPAS_OT_create_file_output.bl_idname, icon="OUTPUT")
+        row.operator(BPASS_OT_create_file_output.bl_idname, icon="OUTPUT")
         layout.separator(type="LINE")
         col = layout.column()
-        col.operator(BPAS_OT_open_preferences.bl_idname, icon="PREFERENCES")
-        col.operator("wm.url_open", text="Open BPAS GitHub page", icon="URL").url = GITHUB_URL
+        col.operator(BPASS_OT_open_preferences.bl_idname, icon="PREFERENCES")
+        col.operator("wm.url_open", text="Open B-PASS GitHub page", icon="URL").url = GITHUB_URL
         col.operator("wm.url_open", text=MANUAL_TEXT, icon="HELP").url = MANUAL_URL
 
 
-classes = (BPAS_OT_create_file_output, BPAS_OT_open_preferences, BPAS_PT_panel)
+classes = (BPASS_OT_create_file_output, BPASS_OT_open_preferences, BPASS_PT_panel)
 
 
 def register_props():
-    bpy.types.Scene.bpas_denoise = bpy.props.BoolProperty(
+    bpy.types.Scene.bpass_denoise = bpy.props.BoolProperty(
         name="Denoise",
         description="Put Denoise nodes on the Light passes (the ones ticked in the preferences). Cycles only",
         default=False)
 
 
-    bpy.types.Scene.bpas_setup = bpy.props.EnumProperty(
+    bpy.types.Scene.bpass_setup = bpy.props.EnumProperty(
         name="Setup",
         items=(("STANDARD", "Standard", "One layer per pass the view layer has enabled"),
                ("COMPACT", "Compact",
@@ -139,5 +139,5 @@ def register_props():
 
 
 def unregister_props():
-    del bpy.types.Scene.bpas_setup
-    del bpy.types.Scene.bpas_denoise
+    del bpy.types.Scene.bpass_setup
+    del bpy.types.Scene.bpass_denoise

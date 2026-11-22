@@ -1,74 +1,125 @@
-# BPAS - Blender Passes Auto Setup
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/danilodelucio/BPASS/total?style=for-the-badge)
 
-Render passes / AOVs to a File Output node, with custom layer names and denoise.
-Blender 5.0+ (developed on 5.3). Work in progress, private.
-Passes reference: [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining).
+# B-PASS
+### Blender Passes — Auto Setup & Save
 
-## Use
-1. **Edit > Preferences > Add-ons > Blender Passes Auto Setup** (once):
-   - **Output**: the File Output node's settings, laid out like the node's own panel:
-     directory, file name, Save as Render, media type (Multi-Layer EXR / Image), file
-     format, color, color depth, codec / quality / compression, color management
-     (Follow Scene / Override: color space for EXR, display / view / look / exposure /
-     gamma for the others). Defaults = the reference template (`//output/{blend_name}`,
-     `{blend_name}.####`, Multi-Layer EXR, Float (Full), PIZ, Follow Scene).
-   - **Import / Export Settings**: everything above to / from a JSON file.
-   - **Layer Names**: the layer name of every render pass, by group (Light split into
-     Diffuse / Glossy-Specular / Transmission / Volume / Other, as in the View Layer panel),
-     and per pass two icon toggles:
-     - **Auto Connect** (link icon): the pass goes to the File Output when the view layer
-       has it enabled. On by default, off for the whole **Denoising Data** group (Cycles
-       turns all of it on at once; the Denoise option still uses its Albedo / Normal
-       guides straight from the Render Layers node).
-     - **Denoise** (Light passes, and Light Groups): what the Denoise option touches.
+<!-- COVER IMAGE -->
 
-     Plus the names of the Compact layers.
-   - **Eevee names**: Eevee reuses the Cycles sockets (Diffuse Direct, Glossy Direct /
-     Color, Volume Direct) but Blender's panel and the manual call them Diffuse Light,
-     Specular Light / Color and Volume Light, so those get their own layer names
-     (`diffuse_light`, `specular_light`, `specular_color`, `volume_light`), used when the
-     scene renders with Eevee.
-2. In the Compositor, select one or more **Render Layers** nodes, press **N** > tab **BPAS**,
-   pick **Standard** or **Compact**, tick **Denoise** if wanted (Cycles only), press
-   **Create File Output**. **Open BPAS Settings** jumps to the preferences.
+# 🧩 Introduction
+**B-PASS** connects your render passes to a **File Output** node in one click — every pass with the name you want, already wired, and denoised if you ask for it.
 
-## What it builds
-- One File Output per selected Render Layers node (label "BPAS - File Output", a random
-  hue at saturation / value 0.3), one layer per **enabled** output with Auto Connect on,
-  in socket order. Several Render Layers: each file name gets
-  `_<view layer>` before the frame number so they never overwrite each other.
-- Known passes get the names from the preferences. **Shader AOVs** and any unknown
-  output keep their socket name; **Light Groups** get the group name (no `Combined_`).
-- **Cryptomatte**: a `<base>` layer fed by the beauty, then `<base>00..02` (as in the template).
-- **Denoise** (Cycles only): one Denoise node per ticked Light pass (and Light Groups),
-  with Denoising Albedo / Normal as guides, inside a "Denoise" frame. Turns on the
-  view layer's Denoising Data passes when they are off. Eevee: skipped with a message.
+Set your pass names **once** in the Preferences, and from then on every scene is ready to render in seconds. No more renaming dozens of sockets by hand on every project! 😅
 
-## Standard / Compact
-- **Standard**: the passes the view layer has enabled, one layer each.
-- **Compact** (Cycles, Eevee): turns on the Light passes, then merges them:
-  | Layer | Cycles | Eevee |
-  |---|---|---|
-  | diffuse | (Diffuse Direct + Indirect) x Diffuse Color | Diffuse Light x Color |
-  | reflection | (Glossy Direct + Indirect) x Glossy Color | Specular Light x Color |
-  | refraction | (Transmission Direct + Indirect) x Transmission Color | - |
-  | volume | Volume Direct + Indirect | Volume Light |
+✅ One click to create the File Output node, fully connected;
+<br>✅ Your own pass names, saved in the Preferences (and shareable as a JSON file);
+<br>✅ Optional Denoise on the Light passes and Light Groups;
+<br>✅ **Standard** or **Compact** setup;
+<br>✅ Works with several Render Layers at once;
+<br>✅ Cycles and Eevee;
+<br>✅ Free and open source.
 
-  The merged passes leave the File Output; everything else stays as in Standard.
-  Helper nodes sit in rows next to the File Output socket they feed. Mix nodes go in a "Compact" frame (frames get a random hue too). With Denoise, the light sum is denoised
-  before the color multiply (a layer is denoised when any of its light passes is
-  ticked in the preferences).
+<!-- GIF: selecting a Render Layers node and pressing Create File Output -->
 
-## Layout
-| File | What |
-|---|---|
-| `blender_manifest.toml` | extension manifest |
-| `passes.py` | pass catalogue: socket, default layer name, group, denoised by default |
-| `formats.py` | valid format choices per file format; OCIO lists for color management |
-| `preferences.py` | add-on preferences (output settings, layer names) |
-| `setup.py` | builds the File Output / Denoise nodes |
-| `ui.py` | BPAS sidebar tab + operators |
-| `build.sh` | zip + install into the real Blender (flatpak) |
-| `lab/` | reference scenes (ignored) |
+# 🎯 Select, click, done.
+In the **Compositor**, select one or more **Render Layers** nodes, press `N` and open the **B-PASS** tab:
 
-Internal ids use the `bpas_` prefix.
+- Pick **Standard** or **Compact**;
+- Tick **Denoise** if you want it (Cycles only);
+- Press **Create File Output**.
+
+That's it! You get one **File Output** node per Render Layers node, with all the enabled passes connected and named, in the same order as the Render Layers sockets.
+
+<!-- SCREENSHOT: the B-PASS sidebar tab -->
+
+> [!TIP]
+> _Using several View Layers? Select all their Render Layers nodes at once. Each file name gets the view layer name, so nothing overwrites anything._
+
+# ✏️ Your pass names, set once
+Go to _Edit → Preferences → Add-ons → B-PASS_ and type the layer name of every render pass. They are grouped just like Blender's own **View Layer → Passes** panel, so everything is easy to find.
+
+<!-- SCREENSHOT: Layer Names in the Preferences -->
+
+Next to each pass there are two little toggles:
+- 🔗 **Auto Connect**: should this pass go to the File Output when it's enabled?
+- ✨ **Denoise**: should the Denoise option touch this pass?
+
+A few things are handled for you:
+- **Shader AOVs** and **Light Groups** keep the names you gave them in Blender;
+- **Cryptomatte** layers are named and numbered automatically;
+- **Eevee** has its own names for the passes it calls differently (_Diffuse Light_, _Specular Light_, _Volume Light_...).
+
+# 💾 Output settings
+The same Preferences panel holds the **File Output** settings, laid out just like the node itself: folder, file name, Multi-Layer EXR or single images, file format, color depth, compression and color management.
+
+<!-- SCREENSHOT: Output settings in the Preferences -->
+
+Use **Import / Export Settings** to save everything to a JSON file — handy to share your setup with your team, or to bring it to a new computer.
+
+# 🧱 Standard or Compact
+- **Standard**: one layer for each pass you enabled. Simple as that.
+- **Compact**: turns on the Light passes and combines them inside Blender, so you get fewer, ready-to-use layers:
+
+| Layer | Cycles | Eevee |
+|---|---|---|
+| **diffuse** | (Diffuse Direct + Indirect) × Diffuse Color | Diffuse Light × Color |
+| **reflection** | (Glossy Direct + Indirect) × Glossy Color | Specular Light × Color |
+| **refraction** | (Transmission Direct + Indirect) × Transmission Color | - |
+| **volume** | Volume Direct + Indirect | Volume Light |
+
+> _These combinations follow the official [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining)._
+
+<!-- SCREENSHOT: Standard vs Compact node trees -->
+
+# ✨ Denoise
+Tick **Denoise** and **B-PASS** adds a Denoise node to each Light pass (and Light Group) you marked in the Preferences, using the Albedo and Normal passes as guides. If the **Denoising Data** passes are off, they are turned on for you.
+
+In **Compact** mode, the light is denoised _before_ it's multiplied by the color, for a cleaner result.
+
+<!-- SCREENSHOT: Denoise frame -->
+
+> [!NOTE]
+> _Denoise works with **Cycles** only. Eevee renders are already clean, so it's skipped with a message._
+
+# 🎨 Tidy node trees
+Every File Output gets the label **B-PASS - File Output** and a random soft color. Helper nodes are placed in neat rows inside frames, right next to the socket they feed, so the Compositor stays readable.
+
+<!-- SCREENSHOT: final node tree -->
+
+# 🧡 Blender Compatibility
+- **B-PASS** was developed in **Blender 5.3** and works with **Blender 5.0 or newer**.
+- Render engines: **Cycles** and **Eevee**.
+
+# 📥 Download & Install
+- Download the latest release of **B-PASS**:
+
+👉 [Download B-PASS](https://github.com/danilodelucio/BPASS/releases/latest/download/BPASS.zip)
+
+- In Blender, go to _Edit → Preferences → Get Extensions_, click the arrow at the top right and choose **Install from Disk...**;
+- Select the `BPASS.zip` file you downloaded (no need to extract it!).
+
+<!-- GIF: Install from Disk -->
+
+> [!TIP]
+> _Even quicker: drag and drop the `BPASS.zip` file straight into the Blender window._
+
+Now open the **Compositor**, press `N` and look for the **B-PASS** tab.
+
+Enjoy!
+
+# 🛠️ Troubleshooting
+If you have feedback, suggestions, or feature requests, please visit the [Discussions](https://github.com/danilodelucio/BPASS/discussions) page and create a **New Discussion**.
+
+For bugs, please go to the [Issues](https://github.com/danilodelucio/BPASS/issues) page and create a **New Issue**.
+
+# ☕ Support me!
+
+![Supporters Page](https://danilodelucio.com/wp-content/uploads/2025/12/supporter-badges.jpg)
+
+## Enjoying this tool?
+Support me with a coffee on my [Supporters](https://www.danilodelucio.com/supporters) page — get a badge and join the wall of supporters! 😎
+
+You can also ⭐ _star this repository_ ⭐ — it helps a lot with visibility and motivates me to keep developing tools for VFX.
+
+Sharing this project or sending me a positive message would help me in the same way.
+
+# Cheers! 🥂

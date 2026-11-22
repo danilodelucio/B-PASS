@@ -1,4 +1,4 @@
-# Blender Passes Auto Setup (BPAS)
+# B-PASS - Blender Passes Auto Setup & Save
 # Render passes to a File Output node, with custom layer names and denoise.
 # Author: Danilo de Lucio (danilodelucio.com)
 # SPDX-License-Identifier: GPL-3.0-or-later

@@ -1,13 +1,13 @@
 schema_version = "1.0.0"
 
-id = "blender_passes_auto_setup"
+id = "bpass"
 version = "0.1.0"
-name = "Blender Passes Auto Setup"
-tagline = "Render passes to File Output, with custom names and denoise"
+name = "B-PASS"
+tagline = "Blender Passes - Auto Setup & Save: File Output, names, denoise"
 maintainer = "Danilo de Lucio"
 type = "add-on"
 
-website = "https://github.com/danilodelucio/BPAS_BlenderPassesAutoSetup"
+website = "https://github.com/danilodelucio/BPASS"
 tags = ["Compositing", "Render"]
 
 # Built on the Blender 5 compositor API (scene.compositing_node_group,

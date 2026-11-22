@@ -1,4 +1,4 @@
-# Add-on preferences (Edit > Preferences > Add-ons > Blender Passes Auto Setup),
+# Add-on preferences (Edit > Preferences > Add-ons > B-PASS),
 # set once and used by every setup:
 #   * Output: the File Output node's own settings (directory, file name, format,
 #     color depth, codec, color management), laid out like the node's panel.
@@ -16,7 +16,8 @@ from . import formats
 from .passes import (COMPACT, GROUPS, LIGHT_SUBS, MANUAL_TEXT, MANUAL_URL, PASSES, compact_id, connect_id,
                      denoise_id, eevee_id, is_eevee, prop_id)
 
-SETTINGS_KIND = "bpas_settings"
+SETTINGS_KIND = "bpass_settings"
+OLD_SETTINGS_KINDS = ("bpas_settings",)  # files exported before the rename to B-PASS
 SETTINGS_VERSION = 1
 # Enums computed from a hidden "<name>_s" string: the string is what gets saved.
 DYNAMIC_ENUMS = ("color_mode", "color_depth", "exr_codec", "display", "view", "look", "colorspace")
@@ -149,10 +150,10 @@ def _annotations():
     return ann
 
 
-class BPAS_OT_reset_names(bpy.types.Operator):
+class BPASS_OT_reset_names(bpy.types.Operator):
     """Set every layer name, Auto Connect and denoise choice back to its default"""
 
-    bl_idname = "bpas.reset_names"
+    bl_idname = "bpass.reset_names"
     bl_label = "Reset Layer Names"
     bl_options = {"INTERNAL"}
 
@@ -171,10 +172,10 @@ class BPAS_OT_reset_names(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BPAS_OT_reset_output(bpy.types.Operator):
+class BPASS_OT_reset_output(bpy.types.Operator):
     """Set the output settings back to their defaults"""
 
-    bl_idname = "bpas.reset_output"
+    bl_idname = "bpass.reset_output"
     bl_label = "Reset Output Settings"
     bl_options = {"INTERNAL"}
 
@@ -194,10 +195,10 @@ def _settings_props(prefs):
         yield name
 
 
-class BPAS_OT_export_settings(bpy.types.Operator, ExportHelper):
+class BPASS_OT_export_settings(bpy.types.Operator, ExportHelper):
     """Save the output settings, layer names and denoise choices to a JSON file"""
 
-    bl_idname = "bpas.export_settings"
+    bl_idname = "bpass.export_settings"
     bl_label = "Export Settings"
     bl_options = {"INTERNAL"}
 
@@ -205,7 +206,7 @@ class BPAS_OT_export_settings(bpy.types.Operator, ExportHelper):
     filter_glob: bpy.props.StringProperty(default="*.json", options={"HIDDEN"})
 
     def invoke(self, context, event):
-        self.filepath = "bpas_settings.json"
+        self.filepath = "bpass_settings.json"
         return ExportHelper.invoke(self, context, event)
 
     def execute(self, context):
@@ -214,14 +215,14 @@ class BPAS_OT_export_settings(bpy.types.Operator, ExportHelper):
                 "settings": {n: getattr(prefs, n) for n in _settings_props(prefs)}}
         with open(self.filepath, "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=2, sort_keys=True)
-        self.report({"INFO"}, f"Saved BPAS settings: {self.filepath}")
+        self.report({"INFO"}, f"Saved B-PASS settings: {self.filepath}")
         return {"FINISHED"}
 
 
-class BPAS_OT_import_settings(bpy.types.Operator, ImportHelper):
+class BPASS_OT_import_settings(bpy.types.Operator, ImportHelper):
     """Load output settings, layer names and denoise choices from a JSON file"""
 
-    bl_idname = "bpas.import_settings"
+    bl_idname = "bpass.import_settings"
     bl_label = "Import Settings"
     bl_options = {"INTERNAL"}
 
@@ -235,8 +236,8 @@ class BPAS_OT_import_settings(bpy.types.Operator, ImportHelper):
         except (OSError, ValueError) as exc:
             self.report({"ERROR"}, f"Could not read {self.filepath}: {exc}")
             return {"CANCELLED"}
-        if not isinstance(data, dict) or data.get("kind") != SETTINGS_KIND:
-            self.report({"ERROR"}, "Not a BPAS settings file")
+        if not isinstance(data, dict) or data.get("kind") not in (SETTINGS_KIND, *OLD_SETTINGS_KINDS):
+            self.report({"ERROR"}, "Not a B-PASS settings file")
             return {"CANCELLED"}
         prefs = get_prefs(context)
         known = set(_settings_props(prefs))
@@ -250,7 +251,7 @@ class BPAS_OT_import_settings(bpy.types.Operator, ImportHelper):
                 loaded += 1
             except (TypeError, ValueError):
                 skipped += 1
-        msg = f"Loaded {loaded} BPAS setting(s)" + (f", skipped {skipped}" if skipped else "")
+        msg = f"Loaded {loaded} B-PASS setting(s)" + (f", skipped {skipped}" if skipped else "")
         self.report({"WARNING"} if skipped else {"INFO"}, msg)
         return {"FINISHED"}
 
@@ -263,7 +264,7 @@ def _section(layout, owner, show_prop, text):
     return box.column() if shown else None
 
 
-class BPAS_Preferences(bpy.types.AddonPreferences):
+class BPASS_Preferences(bpy.types.AddonPreferences):
     bl_idname = __package__
 
     __annotations__ = _annotations()
@@ -298,8 +299,8 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
     def draw(self, context):
         layout = self.layout
         row = layout.row(align=True)
-        row.operator(BPAS_OT_import_settings.bl_idname, icon="IMPORT")
-        row.operator(BPAS_OT_export_settings.bl_idname, icon="EXPORT")
+        row.operator(BPASS_OT_import_settings.bl_idname, icon="IMPORT")
+        row.operator(BPASS_OT_export_settings.bl_idname, icon="EXPORT")
         layout.operator("wm.url_open", text=MANUAL_TEXT, icon="HELP").url = MANUAL_URL
         col = _section(layout, self, "show_output", "Output")
         if col:
@@ -343,7 +344,7 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
                 col.prop(self, "exposure")
                 col.prop(self, "gamma")
         col.separator()
-        col.operator(BPAS_OT_reset_output.bl_idname, icon="LOOP_BACK")
+        col.operator(BPASS_OT_reset_output.bl_idname, icon="LOOP_BACK")
 
     def draw_names(self, col):
         col.label(text="Layer name of each render pass on the File Output node.")
@@ -370,7 +371,7 @@ class BPAS_Preferences(bpy.types.AddonPreferences):
                 row.label(text=c.label)
                 row.prop(self, compact_id(c.key), text="")
         col.separator()
-        col.operator(BPAS_OT_reset_names.bl_idname, icon="LOOP_BACK")
+        col.operator(BPASS_OT_reset_names.bl_idname, icon="LOOP_BACK")
 
     def draw_row(self, layout, p, eevee=False):
         """One pass: label, layer name, Auto Connect, Denoise (Light). The Eevee
@@ -409,5 +410,5 @@ def get_prefs(context=None):
     return context.preferences.addons[__package__].preferences
 
 
-classes = (BPAS_OT_reset_names, BPAS_OT_reset_output, BPAS_OT_export_settings, BPAS_OT_import_settings,
-           BPAS_Preferences)
+classes = (BPASS_OT_reset_names, BPASS_OT_reset_output, BPASS_OT_export_settings, BPASS_OT_import_settings,
+           BPASS_Preferences)

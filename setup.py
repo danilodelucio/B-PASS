@@ -19,7 +19,7 @@ SOCKET_TYPES = {"RGBA": "RGBA", "VALUE": "FLOAT", "VECTOR": "VECTOR"}
 GUIDE_ALBEDO = "Denoising Albedo"
 GUIDE_NORMAL = "Denoising Normal"
 
-FILE_OUTPUT_LABEL = "BPAS - File Output"
+FILE_OUTPUT_LABEL = "B-PASS - File Output"
 FILE_OUTPUT_WIDTH = 400
 NODE_COLOR_SV = 0.3   # node color: random hue, fixed saturation / value
 
@@ -43,7 +43,7 @@ def _try_set(obj, attr, value):
     try:
         setattr(obj, attr, value)
     except (TypeError, ValueError, AttributeError) as exc:
-        print(f"BPAS: could not set {attr}={value!r}: {exc}")
+        print(f"B-PASS: could not set {attr}={value!r}: {exc}")
 
 
 def apply_output_settings(prefs, node, file_name=None):
