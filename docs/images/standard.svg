@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="602" viewBox="0 0 820 602">
+<rect width="820" height="602" rx="12" fill="#1d1d1d"/>
+<path d="M250,138.0 C405.0,138.0 405.0,138.0 560,138.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,164.0 C405.0,164.0 405.0,164.0 560,164.0" fill="none" stroke="#a1a1a1" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,190.0 C405.0,190.0 405.0,190.0 560,190.0" fill="none" stroke="#a1a1a1" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,216.0 C405.0,216.0 405.0,216.0 560,216.0" fill="none" stroke="#6363c7" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,242.0 C405.0,242.0 405.0,242.0 560,242.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,268.0 C405.0,268.0 405.0,268.0 560,268.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,294.0 C405.0,294.0 405.0,294.0 560,294.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,320.0 C405.0,320.0 405.0,320.0 560,320.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,346.0 C405.0,346.0 405.0,346.0 560,346.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,372.0 C405.0,372.0 405.0,372.0 560,372.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,398.0 C405.0,398.0 405.0,398.0 560,398.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,424.0 C405.0,424.0 405.0,424.0 560,424.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,450.0 C405.0,450.0 405.0,450.0 560,450.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,476.0 C405.0,476.0 405.0,476.0 560,476.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,502.0 C405.0,502.0 405.0,502.0 560,502.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,528.0 C405.0,528.0 405.0,528.0 560,528.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,554.0 C405.0,554.0 405.0,554.0 560,554.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="32" y="34" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Standard</text>
+<text x="32" y="60" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9a9a9a" text-anchor="start" font-weight="normal" dominant-baseline="middle">One layer per enabled pass, named the way you set in the Preferences.</text>
+<rect x="40" y="90" width="210" height="482" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M40,120 v-23 q0,-7 7,-7 h196 q7,0 7,7 v23 z" fill="#83314a"/>
+<text x="52" y="106.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Render Layers</text>
+<text x="236" y="138.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Image</text>
+<circle cx="250" cy="138.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="164.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Alpha</text>
+<circle cx="250" cy="164.0" r="5.5" fill="#a1a1a1" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="190.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Depth</text>
+<circle cx="250" cy="190.0" r="5.5" fill="#a1a1a1" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="216.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Normal</text>
+<circle cx="250" cy="216.0" r="5.5" fill="#6363c7" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="242.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Diffuse Direct</text>
+<circle cx="250" cy="242.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="268.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Diffuse Indirect</text>
+<circle cx="250" cy="268.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="294.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Diffuse Color</text>
+<circle cx="250" cy="294.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="320.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Glossy Direct</text>
+<circle cx="250" cy="320.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="346.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Glossy Indirect</text>
+<circle cx="250" cy="346.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="372.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Glossy Color</text>
+<circle cx="250" cy="372.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="398.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Transmission Direct</text>
+<circle cx="250" cy="398.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="424.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Transmission Indirect</text>
+<circle cx="250" cy="424.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="450.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Transmission Color</text>
+<circle cx="250" cy="450.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="476.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Volume Direct</text>
+<circle cx="250" cy="476.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="502.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Volume Indirect</text>
+<circle cx="250" cy="502.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="528.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Emission</text>
+<circle cx="250" cy="528.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="554.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Environment</text>
+<circle cx="250" cy="554.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="560" y="90" width="220" height="482" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M560,120 v-23 q0,-7 7,-7 h206 q7,0 7,7 v23 z" fill="#4c6a52"/>
+<text x="572" y="106.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">B-PASS - File Output</text>
+<text x="574" y="138.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">rgba</text>
+<circle cx="560" cy="138.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="164.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">alpha</text>
+<circle cx="560" cy="164.0" r="5.5" fill="#a1a1a1" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="190.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">depth</text>
+<circle cx="560" cy="190.0" r="5.5" fill="#a1a1a1" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="216.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">normal</text>
+<circle cx="560" cy="216.0" r="5.5" fill="#6363c7" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="242.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">diffuse_direct</text>
+<circle cx="560" cy="242.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="268.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">diffuse_indirect</text>
+<circle cx="560" cy="268.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="294.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">diffuse_color</text>
+<circle cx="560" cy="294.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="320.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">glossy_direct</text>
+<circle cx="560" cy="320.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="346.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">glossy_indirect</text>
+<circle cx="560" cy="346.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="372.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">glossy_color</text>
+<circle cx="560" cy="372.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="398.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">transmission_direct</text>
+<circle cx="560" cy="398.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="424.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">transmission_indirect</text>
+<circle cx="560" cy="424.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="450.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">transmission_color</text>
+<circle cx="560" cy="450.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="476.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">volume_direct</text>
+<circle cx="560" cy="476.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="502.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">volume_indirect</text>
+<circle cx="560" cy="502.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="528.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">emission</text>
+<circle cx="560" cy="528.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="574" y="554.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">environment</text>
+<circle cx="560" cy="554.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+</svg>

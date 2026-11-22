@@ -6,7 +6,7 @@ from . import setup
 from .passes import MANUAL_TEXT, MANUAL_URL
 from .preferences import get_prefs
 
-GITHUB_URL = "https://github.com/danilodelucio/BPASS"
+GITHUB_URL = "https://github.com/danilodelucio/B-PASS"
 
 
 def _compositor_tree(context):

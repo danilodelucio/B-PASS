@@ -7,7 +7,7 @@ tagline = "Blender Passes - Auto Setup & Save: File Output, names, denoise"
 maintainer = "Danilo de Lucio"
 type = "add-on"
 
-website = "https://github.com/danilodelucio/BPASS"
+website = "https://github.com/danilodelucio/B-PASS"
 tags = ["Compositing", "Render"]
 
 # Built on the Blender 5 compositor API (scene.compositing_node_group,

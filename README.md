@@ -1,4 +1,4 @@
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/danilodelucio/BPASS/total?style=for-the-badge)
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/danilodelucio/B-PASS/total?style=for-the-badge)
 
 # B-PASS
 ### Blender Passes — Auto Setup & Save
@@ -16,7 +16,7 @@ Set your pass names **once** in the Preferences, and from then on every scene is
 <br>✅ **Standard** or **Compact** setup;
 <br>✅ Works with several Render Layers at once;
 <br>✅ Cycles and Eevee;
-<br>✅ Free and open source.
+<br>✅ Free and open source, for personal **and commercial** work.
 
 <!-- GIF: selecting a Render Layers node and pressing Create File Output -->
 
@@ -55,9 +55,14 @@ The same Preferences panel holds the **File Output** settings, laid out just lik
 
 Use **Import / Export Settings** to save everything to a JSON file — handy to share your setup with your team, or to bring it to a new computer.
 
-# 🧱 Standard or Compact
-- **Standard**: one layer for each pass you enabled. Simple as that.
-- **Compact**: turns on the Light passes and combines them inside Blender, so you get fewer, ready-to-use layers:
+# 🧱 Standard vs Compact
+**Standard**: one layer for each pass you enabled. Simple as that.
+
+![Standard setup](docs/images/standard.svg)
+
+**Compact**: turns on the Light passes and combines them inside Blender, so you get fewer, ready-to-use layers.
+
+![Compact setup](docs/images/compact.svg)
 
 | Layer | Cycles | Eevee |
 |---|---|---|
@@ -67,8 +72,6 @@ Use **Import / Export Settings** to save everything to a JSON file — handy to 
 | **volume** | Volume Direct + Indirect | Volume Light |
 
 > _These combinations follow the official [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining)._
-
-<!-- SCREENSHOT: Standard vs Compact node trees -->
 
 # ✨ Denoise
 Tick **Denoise** and **B-PASS** adds a Denoise node to each Light pass (and Light Group) you marked in the Preferences, using the Albedo and Normal passes as guides. If the **Denoising Data** passes are off, they are turned on for you.
@@ -92,24 +95,31 @@ Every File Output gets the label **B-PASS - File Output** and a random soft colo
 # 📥 Download & Install
 - Download the latest release of **B-PASS**:
 
-👉 [Download B-PASS](https://github.com/danilodelucio/BPASS/releases/latest/download/BPASS.zip)
+👉 [Download B-PASS](https://github.com/danilodelucio/B-PASS/releases/latest/download/B-PASS.zip)
 
 - In Blender, go to _Edit → Preferences → Get Extensions_, click the arrow at the top right and choose **Install from Disk...**;
-- Select the `BPASS.zip` file you downloaded (no need to extract it!).
+- Select the `B-PASS.zip` file you downloaded (no need to extract it!).
 
 <!-- GIF: Install from Disk -->
 
 > [!TIP]
-> _Even quicker: drag and drop the `BPASS.zip` file straight into the Blender window._
+> _Even quicker: drag and drop the `B-PASS.zip` file straight into the Blender window._
 
 Now open the **Compositor**, press `N` and look for the **B-PASS** tab.
 
 Enjoy!
 
-# 🛠️ Troubleshooting
-If you have feedback, suggestions, or feature requests, please visit the [Discussions](https://github.com/danilodelucio/BPASS/discussions) page and create a **New Discussion**.
+# 📜 License
+**B-PASS** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself).
 
-For bugs, please go to the [Issues](https://github.com/danilodelucio/BPASS/issues) page and create a **New Issue**.
+- ✅ Use it for personal **and commercial** projects, at no cost;
+- ✅ Your renders and project files are 100% yours — the license only covers the add-on's code;
+- 🔁 If you share a modified version of the add-on, keep it open under the same license.
+
+# 🛠️ Troubleshooting
+If you have feedback, suggestions, or feature requests, please visit the [Discussions](https://github.com/danilodelucio/B-PASS/discussions) page and create a **New Discussion**.
+
+For bugs, please go to the [Issues](https://github.com/danilodelucio/B-PASS/issues) page and create a **New Issue**.
 
 # ☕ Support me!
 

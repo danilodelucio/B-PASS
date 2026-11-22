@@ -68,7 +68,9 @@ Passes reference: [Blender Manual: Combining Passes](https://docs.blender.org/ma
 | `preferences.py` | add-on preferences (output settings, layer names) |
 | `setup.py` | builds the File Output / Denoise nodes |
 | `ui.py` | B-PASS sidebar tab + operators |
-| `build.sh` | zip + install into the real Blender (flatpak) |
+| `build.sh` | zip (`dist/B-PASS.zip`, the release file) + install into the real Blender (flatpak) |
+| `docs/diagrams.py` | draws the README diagrams (`docs/images/*.svg`) |
+| `LICENSE` | GPL-3.0-or-later |
 | `lab/` | reference scenes (ignored) |
 
 Internal ids use the `bpass_` / `BPASS_` prefix.

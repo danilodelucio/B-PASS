@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="762" viewBox="0 0 1180 762">
+<rect width="1180" height="762" rx="12" fill="#1d1d1d"/>
+<rect x="334" y="163.0" width="432" height="536.0" rx="6" fill="#3b4250" fill-opacity="0.55"/>
+<text x="344" y="179.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9a9a9a" text-anchor="start" font-weight="bold" dominant-baseline="middle">Compact</text>
+<path d="M250,147.0 C585.0,147.0 585.0,142.0 920,142.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,225.0 C305.0,225.0 305.0,251.0 360,251.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,269.0 C305.0,269.0 305.0,273.0 360,273.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M490,229.0 C550.0,229.0 550.0,291.0 610,291.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,313.0 C430.0,313.0 430.0,313.0 610,313.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M740,269.0 C830.0,269.0 830.0,176.0 920,176.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,357.0 C305.0,357.0 305.0,383.0 360,383.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,401.0 C305.0,401.0 305.0,405.0 360,405.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M490,361.0 C550.0,361.0 550.0,423.0 610,423.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,445.0 C430.0,445.0 430.0,445.0 610,445.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M740,401.0 C830.0,401.0 830.0,210.0 920,210.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,489.0 C305.0,489.0 305.0,515.0 360,515.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,533.0 C305.0,533.0 305.0,537.0 360,537.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M490,493.0 C550.0,493.0 550.0,555.0 610,555.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,577.0 C430.0,577.0 430.0,577.0 610,577.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M740,533.0 C830.0,533.0 830.0,244.0 920,244.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,621.0 C305.0,621.0 305.0,647.0 360,647.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M250,665.0 C305.0,665.0 305.0,669.0 360,669.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M490,625.0 C640.0,625.0 640.0,625.0 790,625.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<path d="M790,625.0 C855.0,625.0 855.0,278.0 920,278.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
+<text x="32" y="34" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Compact</text>
+<text x="32" y="60" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9a9a9a" text-anchor="start" font-weight="normal" dominant-baseline="middle">The Light passes are combined inside Blender: (Direct + Indirect) × Color, as in the Blender Manual.</text>
+<rect x="40" y="90" width="210" height="602" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M40,120 v-23 q0,-7 7,-7 h196 q7,0 7,7 v23 z" fill="#83314a"/>
+<text x="52" y="106.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Render Layers</text>
+<text x="236" y="147.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Image</text>
+<circle cx="250" cy="147.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="225.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Diffuse Direct</text>
+<circle cx="250" cy="225.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="269.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Diffuse Indirect</text>
+<circle cx="250" cy="269.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="313.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Diffuse Color</text>
+<circle cx="250" cy="313.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="357.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Glossy Direct</text>
+<circle cx="250" cy="357.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="401.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Glossy Indirect</text>
+<circle cx="250" cy="401.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="445.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Glossy Color</text>
+<circle cx="250" cy="445.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="489.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Transmission Direct</text>
+<circle cx="250" cy="489.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="533.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Transmission Indirect</text>
+<circle cx="250" cy="533.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="577.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Transmission Color</text>
+<circle cx="250" cy="577.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="621.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Volume Direct</text>
+<circle cx="250" cy="621.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="236" y="665.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Volume Indirect</text>
+<circle cx="250" cy="665.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="920" y="90" width="220" height="210" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M920,120 v-23 q0,-7 7,-7 h206 q7,0 7,7 v23 z" fill="#4c6a52"/>
+<text x="932" y="106.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">B-PASS - File Output</text>
+<text x="934" y="142.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">rgba</text>
+<circle cx="920" cy="142.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="934" y="176.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">diffuse</text>
+<circle cx="920" cy="176.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="934" y="210.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">reflection</text>
+<circle cx="920" cy="210.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="934" y="244.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">refraction</text>
+<circle cx="920" cy="244.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<text x="934" y="278.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">volume</text>
+<circle cx="920" cy="278.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="360" y="191.0" width="130" height="96" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M360,215.0 v-17 q0,-7 7,-7 h116 q7,0 7,7 v17 z" fill="#5f5f2e"/>
+<text x="372" y="204.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Add</text>
+<text x="478" y="229.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Result</text>
+<text x="372" y="251.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">A</text>
+<text x="372" y="273.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">B</text>
+<circle cx="490" cy="229.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="251.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="273.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="610" y="231.0" width="130" height="96" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M610,255.0 v-17 q0,-7 7,-7 h116 q7,0 7,7 v17 z" fill="#5f5f2e"/>
+<text x="622" y="244.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Multiply</text>
+<text x="728" y="269.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Result</text>
+<text x="622" y="291.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">A</text>
+<text x="622" y="313.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">B</text>
+<circle cx="740" cy="269.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="610" cy="291.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="610" cy="313.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="360" y="323.0" width="130" height="96" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M360,347.0 v-17 q0,-7 7,-7 h116 q7,0 7,7 v17 z" fill="#5f5f2e"/>
+<text x="372" y="336.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Add</text>
+<text x="478" y="361.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Result</text>
+<text x="372" y="383.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">A</text>
+<text x="372" y="405.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">B</text>
+<circle cx="490" cy="361.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="383.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="405.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="610" y="363.0" width="130" height="96" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M610,387.0 v-17 q0,-7 7,-7 h116 q7,0 7,7 v17 z" fill="#5f5f2e"/>
+<text x="622" y="376.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Multiply</text>
+<text x="728" y="401.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Result</text>
+<text x="622" y="423.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">A</text>
+<text x="622" y="445.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">B</text>
+<circle cx="740" cy="401.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="610" cy="423.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="610" cy="445.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="360" y="455.0" width="130" height="96" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M360,479.0 v-17 q0,-7 7,-7 h116 q7,0 7,7 v17 z" fill="#5f5f2e"/>
+<text x="372" y="468.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Add</text>
+<text x="478" y="493.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Result</text>
+<text x="372" y="515.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">A</text>
+<text x="372" y="537.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">B</text>
+<circle cx="490" cy="493.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="515.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="537.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="610" y="495.0" width="130" height="96" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M610,519.0 v-17 q0,-7 7,-7 h116 q7,0 7,7 v17 z" fill="#5f5f2e"/>
+<text x="622" y="508.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Multiply</text>
+<text x="728" y="533.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Result</text>
+<text x="622" y="555.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">A</text>
+<text x="622" y="577.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">B</text>
+<circle cx="740" cy="533.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="610" cy="555.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="610" cy="577.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<rect x="360" y="587.0" width="130" height="96" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M360,611.0 v-17 q0,-7 7,-7 h116 q7,0 7,7 v17 z" fill="#5f5f2e"/>
+<text x="372" y="600.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Add</text>
+<text x="478" y="625.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Result</text>
+<text x="372" y="647.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">A</text>
+<text x="372" y="669.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal" dominant-baseline="middle">B</text>
+<circle cx="490" cy="625.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="647.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="360" cy="669.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
+<circle cx="790" cy="625.0" r="5" fill="#c7c729"/>
+<text x="40" y="726" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9a9a9a" text-anchor="start" font-weight="normal" dominant-baseline="middle">+ every other pass (Alpha, Depth, Normal, Emission, AOVs, Cryptomatte...) is connected as in Standard.</text>
+</svg>
