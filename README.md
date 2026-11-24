@@ -13,7 +13,8 @@ Set your pass names **once** in the Preferences, and from then on every scene is
 ✅ One click to create the File Output node, fully connected;
 <br>✅ Your own pass names, saved in the Preferences (and shareable as a JSON file);
 <br>✅ Optional Denoise on the Light passes and Light Groups;
-<br>✅ **Standard** or **Compact** setup;
+<br>✅ Three presets: **Default**, **Standard** and **Compact**;
+<br>✅ One button to create **or update** the File Output when you change your passes;
 <br>✅ Works with several Render Layers at once;
 <br>✅ Cycles and Eevee;
 <br>✅ Free and open source, for personal **and commercial** work.
@@ -21,13 +22,26 @@ Set your pass names **once** in the Preferences, and from then on every scene is
 <!-- GIF: selecting a Render Layers node and pressing Create File Output -->
 
 # 🎯 Select, click, done.
-In the **Compositor**, select one or more **Render Layers** nodes, press `N` and open the **B-PASS** tab:
+In the **Compositor**, press `N` and open the **B-PASS** tab:
 
-- Pick **Standard** or **Compact**;
+- Pick a **Preset**: **Default**, **Standard** or **Compact**;
 - Tick **Denoise** if you want it (Cycles only);
 - Press **Create File Output**.
 
-That's it! You get one **File Output** node per Render Layers node, with all the enabled passes connected and named, in the same order as the Render Layers sockets.
+That's it! You get one **File Output** node per Render Layers node, with the passes connected and named, in the same order as the Render Layers sockets.
+
+No need to select anything in simple scenes:
+- **Empty Compositor?** B-PASS creates the Render Layers node (for the active View Layer) and the File Output for you;
+- **Only one Render Layers node?** It's used right away;
+- **Several Render Layers nodes?** Select the ones you want (B-PASS asks you to).
+
+# 🔄 Changed your passes? Just update!
+Turned on a new pass, or want to try another preset? Press the button again: when the Render Layers node already feeds a B-PASS File Output, the button becomes **Update File Output** and rebuilds the layers, links and helper nodes with the current preset.
+
+Your File Output keeps its place, color and output settings (folder, file name, format...). The layer names come back from the Preferences.
+
+> [!TIP]
+> _Made a File Output by hand? Select the Render Layers node **and** your File Output, then press the button: B-PASS takes it over and wires it up._
 
 <!-- SCREENSHOT: the B-PASS sidebar tab -->
 
@@ -55,12 +69,14 @@ The same Preferences panel holds the **File Output** settings, laid out just lik
 
 Use **Import / Export Settings** to save everything to a JSON file — handy to share your setup with your team, or to bring it to a new computer.
 
-# 🧱 Standard vs Compact
-**Standard**: one layer for each pass you enabled. Simple as that.
+# 🧱 Presets: Default, Standard and Compact
+**Default**: one layer for each pass you enabled. Nothing is turned on for you. Simple as that.
+
+**Standard**: turns on the Light passes Blender builds the beauty from (Diffuse, Glossy, Transmission, Volume, Emission, Environment), then one layer for each enabled pass.
 
 ![Standard setup](docs/images/standard.svg)
 
-**Compact**: turns on the Light passes and combines them inside Blender, so you get fewer, ready-to-use layers.
+**Compact**: turns on the same Light passes and combines them inside Blender, so you get fewer, ready-to-use layers.
 
 ![Compact setup](docs/images/compact.svg)
 
@@ -70,6 +86,8 @@ Use **Import / Export Settings** to save everything to a JSON file — handy to 
 | **reflection** | (Glossy Direct + Indirect) × Glossy Color | Specular Light × Color |
 | **refraction** | (Transmission Direct + Indirect) × Transmission Color | - |
 | **volume** | Volume Direct + Indirect | Volume Light |
+
+In every preset, the other passes you enabled (Data, Cryptomatte, Shader AOVs, Light Groups...) are connected too.
 
 > _These combinations follow the official [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining)._
 

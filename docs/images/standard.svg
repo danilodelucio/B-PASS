@@ -18,7 +18,7 @@
 <path d="M250,528.0 C405.0,528.0 405.0,528.0 560,528.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
 <path d="M250,554.0 C405.0,554.0 405.0,554.0 560,554.0" fill="none" stroke="#c7c729" stroke-width="2.2" stroke-opacity="0.85"/>
 <text x="32" y="34" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Standard</text>
-<text x="32" y="60" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9a9a9a" text-anchor="start" font-weight="normal" dominant-baseline="middle">One layer per enabled pass, named the way you set in the Preferences.</text>
+<text x="32" y="60" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9a9a9a" text-anchor="start" font-weight="normal" dominant-baseline="middle">The Light passes are turned on, then one layer per enabled pass, named as in the Preferences.</text>
 <rect x="40" y="90" width="210" height="482" rx="7" fill="#303030" stroke="#161616" stroke-width="1.5"/><path d="M40,120 v-23 q0,-7 7,-7 h196 q7,0 7,7 v23 z" fill="#83314a"/>
 <text x="52" y="106.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#e6e6e6" text-anchor="start" font-weight="bold" dominant-baseline="middle">Render Layers</text>
 <text x="236" y="138.0" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6e6e6" text-anchor="end" font-weight="normal" dominant-baseline="middle">Image</text>

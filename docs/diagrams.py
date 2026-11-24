@@ -1,4 +1,4 @@
-"""Draw the README's Standard / Compact node diagrams (docs/images/*.svg).
+"""Draw the README's Standard / Compact preset node diagrams (docs/images/*.svg).
 
 Plain SVG in a Blender-like node style, no dependencies:
     python3 docs/diagrams.py
@@ -150,7 +150,7 @@ def mix(svg, x, y, op, w=130):
 def standard():
     top = 90
     svg = Svg(820, top + HEAD + 10 + ROW * len(PASSES) + 30)
-    heading(svg, "Standard", "One layer per enabled pass, named the way you set in the Preferences.")
+    heading(svg, "Standard", "The Light passes are turned on, then one layer per enabled pass, named as in the Preferences.")
     src = render_layers(svg, 40, top, PASSES)
     dst = file_output(svg, 560, top, [(layer, kind) for _, kind, layer in PASSES])
     for label, kind, layer in PASSES:
@@ -197,7 +197,7 @@ def compact():
         svg.wire(*res, *dst[layer], "color")
 
     svg.text(40, top + rl_h + 34,
-             "+ every other pass (Alpha, Depth, Normal, Emission, AOVs, Cryptomatte...) is connected as in Standard.",
+             "+ every other pass (Alpha, Depth, Normal, Emission, AOVs, Cryptomatte...) is connected too, one layer each.",
              13, DIM)
     svg.save("compact.svg")
 

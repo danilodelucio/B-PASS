@@ -119,5 +119,5 @@
 <circle cx="360" cy="647.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
 <circle cx="360" cy="669.0" r="5.5" fill="#c7c729" stroke="#161616" stroke-width="1.5"/>
 <circle cx="790" cy="625.0" r="5" fill="#c7c729"/>
-<text x="40" y="726" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9a9a9a" text-anchor="start" font-weight="normal" dominant-baseline="middle">+ every other pass (Alpha, Depth, Normal, Emission, AOVs, Cryptomatte...) is connected as in Standard.</text>
+<text x="40" y="726" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9a9a9a" text-anchor="start" font-weight="normal" dominant-baseline="middle">+ every other pass (Alpha, Depth, Normal, Emission, AOVs, Cryptomatte...) is connected too, one layer each.</text>
 </svg>

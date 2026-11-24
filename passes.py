@@ -123,9 +123,10 @@ COMPACT = (
 COMPACT_SOCKETS = frozenset(
     s for c in COMPACT for s in (*c.light, *((c.color,) if c.color else ())))
 
-# The view layer passes Compact turns on, per engine: (owner, property), owner
+# The view layer passes the Standard and Compact presets turn on: the Light
+# passes the Combined pass is built from. Per engine: (owner, property), owner
 # "" = the view layer itself, else the engine settings ("cycles" / "eevee").
-COMPACT_ENABLE = {
+BEAUTY_ENABLE = {
     "CYCLES": (
         ("", "use_pass_diffuse_direct"), ("", "use_pass_diffuse_indirect"), ("", "use_pass_diffuse_color"),
         ("", "use_pass_glossy_direct"), ("", "use_pass_glossy_indirect"), ("", "use_pass_glossy_color"),

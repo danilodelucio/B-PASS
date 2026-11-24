@@ -28,15 +28,36 @@ Passes reference: [Blender Manual: Combining Passes](https://docs.blender.org/ma
      Specular Light / Color and Volume Light, so those get their own layer names
      (`diffuse_light`, `specular_light`, `specular_color`, `volume_light`), used when the
      scene renders with Eevee.
-2. In the Compositor, select one or more **Render Layers** nodes, press **N** > tab **B-PASS**,
-   pick **Standard** or **Compact**, tick **Denoise** if wanted (Cycles only), press
-   **Create File Output**. **Open B-PASS Settings** jumps to the preferences.
+2. In the Compositor, press **N** > tab **B-PASS**, pick a **Preset** (Default / Standard /
+   Compact, dropdown, Default first), tick **Denoise** if wanted (Cycles only), press
+   **Create / Update File Output**. **Open B-PASS Settings** jumps to the preferences.
+
+## Create / Update File Output (`ui.plan_jobs`)
+Which Render Layers node(s):
+- No compositor node tree: one is made (Image output + Group Output), then as below.
+- Render Layers selected: those. Else File Outputs selected: the Render Layers feeding them.
+  Else the only Render Layers node of the tree; none: one is made for the active view
+  layer (its Image linked to the Group Output when free). Several and none selected:
+  warning, nothing done.
+
+Per Render Layers node: **update** the B-PASS File Output it already feeds (straight or
+through helper nodes), else **create** one. One Render Layers + one File Output selected:
+that File Output is updated even if made by hand (taken over). The panel's first line and
+the button text tell which ("Create File Output", "Update File Output", or "Create / Update File Output" when mixed).
+
+Update: layers, links and helper nodes rebuilt from the preset; the node keeps its place
+(moved right only when the helpers need room), label, color and output settings; layer names
+come back from the preferences (manual renames are lost, by design). The File Output stores
+an id (`bpass_id` custom property); its helper nodes and frames store the same id
+(`bpass_owner`), so only those are removed. File Outputs from before the ids: untagged
+Add / Denoise / Multiply nodes that only feed it are removed, and the "Compact" / "Denoise"
+frames they leave empty.
 
 ## What it builds
-- One File Output per selected Render Layers node (label "B-PASS - File Output", a random
+- One File Output per Render Layers node (label "B-PASS - File Output", a random
   hue at saturation / value 0.3), one layer per **enabled** output with Auto Connect on,
-  in socket order. Several Render Layers: each file name gets
-  `_<view layer>` before the frame number so they never overwrite each other.
+  in socket order. Several Render Layers at once, or a scene with several view layers: each
+  new file name gets `_<view layer>` before the frame number so they never overwrite each other.
 - Known passes get the names from the preferences. **Shader AOVs** and any unknown
   output keep their socket name; **Light Groups** get the group name (no `Combined_`).
 - **Cryptomatte**: a `<base>` layer fed by the beauty, then `<base>00..02` (as in the template).
@@ -44,9 +65,13 @@ Passes reference: [Blender Manual: Combining Passes](https://docs.blender.org/ma
   with Denoising Albedo / Normal as guides, inside a "Denoise" frame. Turns on the
   view layer's Denoising Data passes when they are off. Eevee: skipped with a message.
 
-## Standard / Compact
-- **Standard**: the passes the view layer has enabled, one layer each.
-- **Compact** (Cycles, Eevee): turns on the Light passes, then merges them:
+## Presets: Default / Standard / Compact
+- **Default**: the passes the view layer has enabled, one layer each. Nothing turned on.
+- **Standard** (Cycles, Eevee): turns on the Light passes the Combined pass is built from
+  (`passes.BEAUTY_ENABLE`: Diffuse / Glossy / Transmission Direct + Indirect + Color, Volume
+  Direct + Indirect, Emission, Environment), then one layer each, like Default.
+- Other engines (Workbench): Standard / Compact fall back to Default, with a message.
+- **Compact** (Cycles, Eevee): turns on the same Light passes, then merges them:
   | Layer | Cycles | Eevee |
   |---|---|---|
   | diffuse | (Diffuse Direct + Indirect) x Diffuse Color | Diffuse Light x Color |
@@ -54,7 +79,7 @@ Passes reference: [Blender Manual: Combining Passes](https://docs.blender.org/ma
   | refraction | (Transmission Direct + Indirect) x Transmission Color | - |
   | volume | Volume Direct + Indirect | Volume Light |
 
-  The merged passes leave the File Output; everything else stays as in Standard.
+  The merged passes leave the File Output; everything else stays as in Default.
   Helper nodes sit in rows next to the File Output socket they feed. Mix nodes go in a "Compact" frame (frames get a random hue too). With Denoise, the light sum is denoised
   before the color multiply (a layer is denoised when any of its light passes is
   ticked in the preferences).

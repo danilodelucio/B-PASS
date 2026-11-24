@@ -1,19 +1,48 @@
-# Build a File Output node for a Render Layers node: one layer per enabled pass,
-# named from the preferences, with the format / color management from the
-# preferences, and optional Denoise nodes on the Light passes.
+# Build (or update) a File Output node for a Render Layers node: one layer per
+# enabled pass, named from the preferences, with the format / color management
+# from the preferences, and optional Denoise nodes on the Light passes.
 #
-# Setups:
-#   STANDARD  the passes the view layer has enabled, one layer each.
-#   COMPACT   turns on the Light passes, then merges them (see passes.COMPACT):
+# Presets:
+#   DEFAULT   the passes the view layer has enabled, one layer each; nothing is
+#             turned on.
+#   STANDARD  turns on the Light passes the Combined pass is built from
+#             (passes.BEAUTY_ENABLE), then one layer each, like Default.
+#   COMPACT   turns on the same Light passes, then merges them (passes.COMPACT):
 #             diffuse = (Direct + Indirect) x Color, same for reflection /
 #             refraction. Denoise runs on the light sum, before the color multiply.
+# Every other enabled pass (Data, Cryptomatte, AOVs, Light Groups...) is
+# connected as in Default, whatever the preset.
+#
+# Update: the File Output keeps its place (moved right only when the helper
+# nodes need room), look and output settings; its layers,
+# links and helper nodes are rebuilt from the preset. The File Output carries an
+# id (BPASS_ID) and its helper nodes / frames carry the same id (BPASS_OWNER), so
+# an update only removes what B-PASS made for that File Output.
 
 import colorsys
 import random
+import uuid
 from collections import namedtuple
 
 from . import formats
-from .passes import BY_SOCKET, COMPACT, COMPACT_ENABLE, COMPACT_SOCKETS, crypto_split
+from .passes import BEAUTY_ENABLE, BY_SOCKET, COMPACT, COMPACT_SOCKETS, crypto_split
+
+PRESETS = (
+    ("DEFAULT", "Default", "Connect the passes the view layer has enabled. Nothing is turned on"),
+    ("STANDARD", "Standard",
+     "Turn on the Light passes the beauty is built from, then connect every enabled pass, "
+     "one layer each. Cycles and Eevee"),
+    ("COMPACT", "Compact",
+     "Turn on the Light passes the beauty is built from and merge them: diffuse, reflection, "
+     "refraction (Cycles), volume. Every other enabled pass is connected too. Cycles and Eevee"),
+)
+PRESET_LABEL = {key: label for key, label, _d in PRESETS}
+
+BPASS_ID = "bpass_id"         # on a File Output node made by B-PASS
+BPASS_OWNER = "bpass_owner"   # on its helper nodes and frames: the File Output's id
+HELPER_TYPES = {"ShaderNodeMix", "CompositorNodeDenoise"}
+RENDER_LAYERS = "CompositorNodeRLayers"
+FILE_OUTPUT = "CompositorNodeOutputFile"
 
 SOCKET_TYPES = {"RGBA": "RGBA", "VALUE": "FLOAT", "VECTOR": "VECTOR"}
 GUIDE_ALBEDO = "Denoising Albedo"
@@ -104,10 +133,10 @@ def _paint(node):
     node.color = random_color()
 
 
-def enable_compact_passes(scene, view_layer):
-    """Turn on the Light passes the Compact setup needs. Returns how many were off."""
+def enable_beauty_passes(scene, view_layer):
+    """Turn on the Light passes the Standard / Compact presets need. Returns how many were off."""
     turned = 0
-    for owner, prop in COMPACT_ENABLE.get(scene.render.engine, ()):
+    for owner, prop in BEAUTY_ENABLE.get(scene.render.engine, ()):
         target = getattr(view_layer, owner) if owner else view_layer
         if hasattr(target, prop) and not getattr(target, prop):
             setattr(target, prop, True)
@@ -176,25 +205,107 @@ def _socket(sockets, identifier):
     return next(s for s in sockets if s.identifier == identifier)
 
 
+# ---- Finding what belongs together in a node tree
+
+def _upstream(tree, node):
+    """Every node feeding `node`, directly or not, stopping at Render Layers nodes
+    (they are included, not walked past)."""
+    feeds = {}
+    for link in tree.links:
+        feeds.setdefault(link.to_node, []).append(link.from_node)
+    seen, todo = set(), [node]
+    while todo:
+        for src in feeds.get(todo.pop(), ()):
+            if src not in seen:
+                seen.add(src)
+                if src.bl_idname != RENDER_LAYERS:
+                    todo.append(src)
+    return seen
+
+
+def _is_bpass_output(node):
+    return node.bl_idname == FILE_OUTPUT and (
+        node.get(BPASS_ID) is not None or node.label == FILE_OUTPUT_LABEL)
+
+
+def find_outputs(tree, rl):
+    """The B-PASS File Output nodes fed by `rl`, straight or through helper nodes."""
+    fed = {}
+    for link in tree.links:
+        fed.setdefault(link.from_node, []).append(link.to_node)
+    found, seen, todo = [], {rl}, [rl]
+    while todo:
+        for dst in fed.get(todo.pop(), ()):
+            if dst in seen:
+                continue
+            seen.add(dst)
+            if _is_bpass_output(dst):
+                found.append(dst)
+            elif dst.bl_idname in HELPER_TYPES:
+                todo.append(dst)
+    return found
+
+
+def find_render_layers(tree, fo):
+    """The Render Layers nodes feeding `fo`."""
+    return [n for n in _upstream(tree, fo) if n.bl_idname == RENDER_LAYERS]
+
+
+def remove_helpers(tree, fo):
+    """Delete the helper nodes B-PASS made for `fo` (tagged with its id, or, for
+    File Outputs from before the tags, untagged Add / Denoise / Multiply nodes
+    that feed nothing else), then the frames they leave empty."""
+    tag = fo.get(BPASS_ID)
+    up = _upstream(tree, fo)
+    fed = {}
+    for link in tree.links:
+        fed.setdefault(link.from_node, set()).add(link.to_node)
+    doomed = {n for n in up if tag is not None and n.get(BPASS_OWNER) == tag}
+    grown = True
+    while grown:   # untagged helpers whose outputs only reach doomed nodes / fo
+        grown = False
+        for n in up:
+            if (n not in doomed and n.bl_idname in HELPER_TYPES and n.get(BPASS_OWNER) is None
+                    and fed.get(n, set()) <= doomed | {fo}):
+                doomed.add(n)
+                grown = True
+    frames = {n.parent for n in doomed if n.parent is not None}
+    for n in doomed:
+        tree.nodes.remove(n)
+    for f in frames:
+        owner = f.get(BPASS_OWNER)
+        ours = owner == tag if owner is not None else f.label in ("Compact", "Denoise")
+        if ours and not any(n.parent == f for n in tree.nodes):
+            tree.nodes.remove(f)
+    return len(doomed)
+
+
+def _columns(plan):
+    """The helper columns a plan needs, and their total width."""
+    cols = []
+    if any(len(l.light) > 1 for l in plan):
+        cols.append("add")
+    if any(l.dn for l in plan):
+        cols.append("denoise")
+    if any(l.color is not None for l in plan):
+        cols.append("multiply")
+    return cols, ((len(cols) - 1) * COLUMN + HELPER_WIDTH if cols else 0)
+
+
 class _Graph:
     """Helper nodes between the Render Layers and the File Output: collapsed
-    nodes in columns (Add | Denoise | Multiply), one row per layer that needs
-    any, each row as close as it can get to its File Output socket. Rows of a
-    kind ("Compact" chains, "Denoise"-only layers) next to each other share a
-    frame; frames never overlap."""
+    nodes in columns (Add | Denoise | Multiply) right after the Render Layers,
+    one row per layer that needs any, each row as close as it can get to its
+    File Output socket. Rows of a kind ("Compact" chains, "Denoise"-only layers)
+    next to each other share a frame; frames never overlap."""
 
-    def __init__(self, tree, rl, plan, fo_y):
+    def __init__(self, tree, rl, plan, fo, tag):
         self.tree = tree
+        self.tag = tag
+        cols, self.width = _columns(plan)
         self.x0 = rl.location.x + rl.width + GAP
-        cols = []
-        if any(len(l.light) > 1 for l in plan):
-            cols.append("add")
-        if any(l.dn for l in plan):
-            cols.append("denoise")
-        if any(l.color is not None for l in plan):
-            cols.append("multiply")
+        fo_y = fo.location.y
         self.cols = {c: i for i, c in enumerate(cols)}
-        self.width = (len(cols) - 1) * COLUMN + HELPER_WIDTH if cols else 0
         self.count = {"add": 0, "denoise": 0, "multiply": 0}
         self.colors = {}
         self.frames = {}
@@ -223,6 +334,7 @@ class _Graph:
             kind = key[0]
             f = self.tree.nodes.new("NodeFrame")
             f.label = kind
+            f[BPASS_OWNER] = self.tag
             f.use_custom_color = True
             f.color = self.colors.setdefault(kind, random_color())   # one hue per kind
             self.frames[key] = f
@@ -232,6 +344,7 @@ class _Graph:
         y, key = row
         n = self.tree.nodes.new(idname)
         n.parent = self._frame(key)
+        n[BPASS_OWNER] = self.tag
         n.label = label
         n.hide = True
         n.width = HELPER_WIDTH
@@ -269,19 +382,20 @@ class _Graph:
         return src
 
 
-def build(context, tree, rl, prefs, denoise, file_name=None, compact=False):
-    """Create the File Output (and helper) nodes for one Render Layers node.
+def build(context, tree, rl, prefs, denoise, preset="DEFAULT", fo=None, file_name=None):
+    """Create the File Output (and helper) nodes for one Render Layers node, or,
+    with `fo`, rebuild that File Output's layers, links and helper nodes.
     Returns (file output node, messages)."""
     msgs = []
     scene, vl = _view_layer(rl, context)
     engine = scene.render.engine
-    if compact and engine not in COMPACT_ENABLE:
-        msgs.append(f"{rl.layer}: Compact is for Cycles / Eevee, used Standard ({engine})")
-        compact = False
-    if compact and vl is not None:
-        turned = enable_compact_passes(scene, vl)
+    if preset != "DEFAULT" and engine not in BEAUTY_ENABLE:
+        msgs.append(f"{rl.layer}: {PRESET_LABEL[preset]} is for Cycles / Eevee, used Default ({engine})")
+        preset = "DEFAULT"
+    if preset != "DEFAULT" and vl is not None:
+        turned = enable_beauty_passes(scene, vl)
         if turned:
-            msgs.append(f"{rl.layer}: turned on {turned} Light pass(es) for the Compact setup")
+            msgs.append(f"{rl.layer}: turned on {turned} Light pass(es) for the {PRESET_LABEL[preset]} preset")
     if denoise and engine != "CYCLES":
         msgs.append(f"{rl.layer}: Denoise is for Cycles, skipped ({engine})")
         denoise = False
@@ -289,19 +403,28 @@ def build(context, tree, rl, prefs, denoise, file_name=None, compact=False):
         vl.cycles.denoising_store_passes = True   # the Denoise guides (albedo, normal)
         msgs.append(f"{rl.layer}: turned on the Denoising Data passes (Denoise guides)")
 
-    plan = plan_layers(prefs, rl, vl, denoise, compact, engine)
-    graph = _Graph(tree, rl, plan, rl.location.y)
+    plan = plan_layers(prefs, rl, vl, denoise, preset == "COMPACT", engine)
     guides = [(o, inp) for o, inp in ((rl.outputs.get(GUIDE_ALBEDO), "Albedo"),
                                       (rl.outputs.get(GUIDE_NORMAL), "Normal"))
               if o is not None and o.enabled]
 
-    fo = tree.nodes.new("CompositorNodeOutputFile")
-    fo.label = FILE_OUTPUT_LABEL
-    fo.width = FILE_OUTPUT_WIDTH
-    _paint(fo)
-    fo.location = (graph.x0 + (graph.width + GAP if graph.width else 0), rl.location.y)
-    apply_output_settings(prefs, fo, file_name)
+    width = _columns(plan)[1]
+    fo_x = rl.location.x + rl.width + GAP + (width + GAP if width else 0)   # room for the helpers
+    if fo is None:
+        fo = tree.nodes.new(FILE_OUTPUT)
+        fo.label = FILE_OUTPUT_LABEL
+        fo.width = FILE_OUTPUT_WIDTH
+        _paint(fo)
+        fo.location = (fo_x, rl.location.y)
+        apply_output_settings(prefs, fo, file_name)
+    else:
+        remove_helpers(tree, fo)
+        if fo.location.x < fo_x:   # pushed right only when the helpers would not fit
+            fo.location.x = fo_x
+    if fo.get(BPASS_ID) is None:
+        fo[BPASS_ID] = uuid.uuid4().hex
     fo.file_output_items.clear()
+    graph = _Graph(tree, rl, plan, fo, fo[BPASS_ID])
 
     for i, layer in enumerate(plan):
         item = fo.file_output_items.new(layer.stype, layer.name)
