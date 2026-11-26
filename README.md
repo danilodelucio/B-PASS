@@ -1,6 +1,3 @@
-
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/danilodelucio/B-PASS/total?style=for-the-badge)
-
 # B-PASS
 ### Blender Passes Auto Setup & Save
 
@@ -43,7 +40,7 @@ Go to _Edit → Preferences → Add-ons → B-PASS_ and type the layer name of e
 
 Next to each pass there are two little toggles:
 - 🔗 **Auto Connect**: connect the pass to the File Output when it is enabled.
-- ✨ **Denoise**: enable the necessary passes for denoising and create the Denoise setup.
+- ✨ **Denoise**: mark the pass to be denoised when Denoise is ticked in the B-PASS tab.
 
 <img width="756" height="705" alt="image" src="https://github.com/user-attachments/assets/4820b6ca-8374-4199-be0e-b0385d3386ad" />
 
