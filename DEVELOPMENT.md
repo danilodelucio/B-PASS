@@ -93,9 +93,19 @@ frames they leave empty.
 | `preferences.py` | add-on preferences (output settings, layer names) |
 | `setup.py` | builds the File Output / Denoise nodes |
 | `ui.py` | B-PASS sidebar tab + operators |
-| `build.sh` | zip (`dist/B-PASS.zip`, the release file) + install into the real Blender (flatpak) |
+| `build.sh` | validate + build with `blender --command extension build` (`dist/B-PASS.zip`, the release / upload file) + install into the real Blender (flatpak); `--zip` = build only |
 | `docs/diagrams.py` | draws the README diagrams (`docs/images/*.svg`) |
 | `LICENSE` | GPL-3.0-or-later |
 | `lab/` | reference scenes (ignored) |
 
 Internal ids use the `bpass_` / `BPASS_` prefix.
+
+## Publishing on extensions.blender.org
+1. Bump `version` in `blender_manifest.toml` (semver; every upload needs a new one).
+2. `bash build.sh --zip` -> validated `dist/B-PASS.zip` (excludes come from `[build]` in the manifest).
+3. The GitHub repo must be **public**: `website` in the manifest and the sidebar GitHub button point to it.
+4. First time: <https://extensions.blender.org/submit/> (Blender ID login), upload the zip, add a
+   description, icon (256x256) and screenshots/GIFs; a moderator reviews it before it is listed.
+   Updates: "Upload new version" on the extension page with the new zip.
+5. Attach the same `dist/B-PASS.zip` to the GitHub release (fixed name, README download link).
+6. Users need *Preferences > System > Allow Online Access* on to see it in *Get Extensions*.

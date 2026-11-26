@@ -7,6 +7,8 @@ tagline = "Blender Passes - Auto Setup & Save: File Output, names, denoise"
 maintainer = "Danilo de Lucio"
 type = "add-on"
 
+# Shown on extensions.blender.org: must be reachable by reviewers and users
+# (the repo has to be public before submitting).
 website = "https://github.com/danilodelucio/B-PASS"
 tags = ["Compositing", "Render"]
 
@@ -15,3 +17,23 @@ tags = ["Compositing", "Render"]
 blender_version_min = "5.0.0"
 
 license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Danilo de Lucio"]
+
+# The preferences can import / export the pass settings as a JSON file.
+[permissions]
+files = "Import/export pass settings as JSON"
+
+# What `blender --command extension build` leaves out of the zip.
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/.gitignore",
+  "/lab/",
+  "/dist/",
+  "/docs/",
+  "/build.sh",
+  "*.md",
+  "*.blend1",
+  "*.zip",
+]
