@@ -1,16 +1,12 @@
+
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/danilodelucio/B-PASS/total?style=for-the-badge)
 
 # B-PASS
-### Blender Passes — Auto Setup & Save
+### Blender Passes Auto Setup & Save
 
-<!-- COVER IMAGE -->
+<img width="1280" height="480" alt="bpass_cover_v1" src="https://github.com/user-attachments/assets/56c72f5a-bbde-4df6-834c-cc4b97af153e" />
 
-# 🧩 Introduction
-**B-PASS** connects your render passes to a **File Output** node in one click — every pass with the name you want, already wired, and denoised if you ask for it.
-
-Set your pass names **once** in the Preferences, and from then on every scene is ready to render in seconds. No more renaming dozens of sockets by hand on every project! 😅
-
-✅ One click to create the File Output node, fully connected;
+<br>✅ One click to create the File Output node, fully connected;
 <br>✅ Your own pass names, saved in the Preferences (and shareable as a JSON file);
 <br>✅ Optional Denoise on the Light passes and Light Groups;
 <br>✅ Three presets: **Default**, **Standard** and **Compact**;
@@ -28,66 +24,44 @@ In the **Compositor**, press `N` and open the **B-PASS** tab:
 - Tick **Denoise** if you want it (Cycles only);
 - Press **Create File Output**.
 
-That's it! You get one **File Output** node per Render Layers node, with the passes connected and named, in the same order as the Render Layers sockets.
-
-No need to select anything in simple scenes:
-- **Empty Compositor?** B-PASS creates the Render Layers node (for the active View Layer) and the File Output for you;
-- **Only one Render Layers node?** It's used right away;
-- **Several Render Layers nodes?** Select the ones you want (B-PASS asks you to).
+That's it!
 
 # 🔄 Changed your passes? Just update!
 Turned on a new pass, or want to try another preset? Press the button again: when the Render Layers node already feeds a B-PASS File Output, the button becomes **Update File Output** and rebuilds the layers, links and helper nodes with the current preset.
 
-Your File Output keeps its place, color and output settings (folder, file name, format...). The layer names come back from the Preferences.
+Your File Output keeps its place, color and output settings.
 
 > [!TIP]
 > _Made a File Output by hand? Select the Render Layers node **and** your File Output, then press the button: B-PASS takes it over and wires it up._
 
 <!-- SCREENSHOT: the B-PASS sidebar tab -->
 
-> [!TIP]
-> _Using several View Layers? Select all their Render Layers nodes at once. Each file name gets the view layer name, so nothing overwrites anything._
-
 # ✏️ Your pass names, set once
 Go to _Edit → Preferences → Add-ons → B-PASS_ and type the layer name of every render pass. They are grouped just like Blender's own **View Layer → Passes** panel, so everything is easy to find.
 
-<!-- SCREENSHOT: Layer Names in the Preferences -->
+<img width="1011" height="783" alt="image" src="https://github.com/user-attachments/assets/44dfa01d-ad27-4282-b45c-0684706b0795" />
 
 Next to each pass there are two little toggles:
-- 🔗 **Auto Connect**: should this pass go to the File Output when it's enabled?
-- ✨ **Denoise**: should the Denoise option touch this pass?
+- 🔗 **Auto Connect**: connect the pass to the File Output when it is enabled.
+- ✨ **Denoise**: enable the necessary passes for denoising and create the Denoise setup.
 
-A few things are handled for you:
-- **Shader AOVs** and **Light Groups** keep the names you gave them in Blender;
-- **Cryptomatte** layers are named and numbered automatically;
-- **Eevee** has its own names for the passes it calls differently (_Diffuse Light_, _Specular Light_, _Volume Light_...).
+<img width="756" height="705" alt="image" src="https://github.com/user-attachments/assets/4820b6ca-8374-4199-be0e-b0385d3386ad" />
 
 # 💾 Output settings
 The same Preferences panel holds the **File Output** settings, laid out just like the node itself: folder, file name, Multi-Layer EXR or single images, file format, color depth, compression and color management.
 
-<!-- SCREENSHOT: Output settings in the Preferences -->
+<img width="1010" height="781" alt="image" src="https://github.com/user-attachments/assets/b595977d-c278-4b73-a082-36dc1e2b6012" />
 
 Use **Import / Export Settings** to save everything to a JSON file — handy to share your setup with your team, or to bring it to a new computer.
 
+<img width="854" height="478" alt="image" src="https://github.com/user-attachments/assets/96aa9cd6-02ee-4607-9c1b-edb179cb2647" />
+
 # 🧱 Presets: Default, Standard and Compact
-**Default**: one layer for each pass you enabled. Nothing is turned on for you. Simple as that.
+**Default**: creates the File Output node with the passes you have enabled. Simple as that.
 
-**Standard**: turns on the Light passes Blender builds the beauty from (Diffuse, Glossy, Transmission, Volume, Emission, Environment), then one layer for each enabled pass.
+**Standard**: turns on the Light passes Blender uses to build the beauty, along with the passes you have enabled.
 
-![Standard setup](docs/images/standard.svg)
-
-**Compact**: turns on the same Light passes and combines them inside Blender, so you get fewer, ready-to-use layers.
-
-![Compact setup](docs/images/compact.svg)
-
-| Layer | Cycles | Eevee |
-|---|---|---|
-| **diffuse** | (Diffuse Direct + Indirect) × Diffuse Color | Diffuse Light × Color |
-| **reflection** | (Glossy Direct + Indirect) × Glossy Color | Specular Light × Color |
-| **refraction** | (Transmission Direct + Indirect) × Transmission Color | - |
-| **volume** | Volume Direct + Indirect | Volume Light |
-
-In every preset, the other passes you enabled (Data, Cryptomatte, Shader AOVs, Light Groups...) are connected too.
+**Compact**: turns on the same Light passes and combines them into fewer, ready-to-use layers, along with the passes you have enabled.
 
 > _These combinations follow the official [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining)._
 
@@ -100,11 +74,6 @@ In **Compact** mode, the light is denoised _before_ it's multiplied by the color
 
 > [!NOTE]
 > _Denoise works with **Cycles** only. Eevee renders are already clean, so it's skipped with a message._
-
-# 🎨 Tidy node trees
-Every File Output gets the label **B-PASS - File Output** and a random soft color. Helper nodes are placed in neat rows inside frames, right next to the socket they feed, so the Compositor stays readable.
-
-<!-- SCREENSHOT: final node tree -->
 
 # 🧡 Blender Compatibility
 - **B-PASS** was developed in **Blender 5.3** and works with **Blender 5.0 or newer**.
@@ -131,13 +100,6 @@ Enjoy!
 **B-PASS** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself).
 
 - ✅ Use it for personal **and commercial** projects, at no cost;
-- ✅ Your renders and project files are 100% yours — the license only covers the add-on's code;
-- 🔁 If you share a modified version of the add-on, keep it open under the same license.
-
-# 🛠️ Troubleshooting
-If you have feedback, suggestions, or feature requests, please visit the [Discussions](https://github.com/danilodelucio/B-PASS/discussions) page and create a **New Discussion**.
-
-For bugs, please go to the [Issues](https://github.com/danilodelucio/B-PASS/issues) page and create a **New Issue**.
 
 # ☕ Support me!
 
