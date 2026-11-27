@@ -12,7 +12,7 @@
 <br>✅ Cycles and Eevee;
 <br>✅ Free and open source, for personal **and commercial** work.
 
-<!-- GIF: selecting a Render Layers node and pressing Create File Output -->
+<img alt="Screencast_20261128_003922" src="https://github.com/user-attachments/assets/d151cb22-6de6-4e0c-880e-7fac4e93c207" />
 
 # 🎯 Select, click, done.
 In the **Compositor**, press `N` and open the **B-PASS** tab:
