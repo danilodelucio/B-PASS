@@ -12,7 +12,7 @@
 <br>✅ Cycles and Eevee;
 <br>✅ Free and open source, for personal **and commercial** work.
 
-<img alt="Screencast_20261128_003922" src="https://github.com/user-attachments/assets/d151cb22-6de6-4e0c-880e-7fac4e93c207" />
+<img width="1103" height="680" alt="Screencast_20261128_003922 1" src="https://github.com/user-attachments/assets/bef7c3a1-1ecc-4aec-a675-2f10fe13a899" />
 
 # 🎯 Select, click, done.
 In the **Compositor**, press `N` and open the **B-PASS** tab:
