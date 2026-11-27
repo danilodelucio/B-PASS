@@ -28,11 +28,6 @@ Turned on a new pass, or want to try another preset? Press the button again: whe
 
 Your File Output keeps its place, color and output settings.
 
-> [!TIP]
-> _Made a File Output by hand? Select the Render Layers node **and** your File Output, then press the button: B-PASS takes it over and wires it up._
-
-<!-- SCREENSHOT: the B-PASS sidebar tab -->
-
 # ✏️ Your pass names, set once
 Go to _Edit → Preferences → Add-ons → B-PASS_ and type the layer name of every render pass. They are grouped just like Blender's own **View Layer → Passes** panel, so everything is easy to find.
 
