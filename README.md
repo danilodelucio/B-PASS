@@ -39,17 +39,19 @@ The same Preferences panel holds the **File Output** settings, laid out just lik
 
 <img width="836" height="386" alt="image" src="https://github.com/user-attachments/assets/70595315-6eaf-4535-a7ba-352d3a471105" />
 
-<br>
-Use **Import / Export Settings** to save everything to a JSON file, this is handy to share your setup with your team, or to bring it to a new computer.
+<br>Use **Import / Export Settings** to save everything to a JSON file. This is handy to share your setup with your team, or to bring it to a new computer.
 
 <img width="854" height="478" alt="image" src="https://github.com/user-attachments/assets/96aa9cd6-02ee-4607-9c1b-edb179cb2647" />
 
 # 🧱 Presets: Default, Standard and Compact
+
+<img width="1874" height="1732" alt="standard vs compact v1" src="https://github.com/user-attachments/assets/cbc386f4-95dd-4785-b877-3fd06f947c5c" />
+
 **Default**: creates the File Output node with the passes you have enabled. Simple as that.
 
 **Standard**: turns on the Light passes Blender uses to build the beauty, along with the passes you have enabled.
 
-**Compact**: turns on the same Light passes and combines them into fewer, ready-to-use layers, along with the passes you have enabled.
+**Compact**: enables the same Light passes and merges them into fewer, ready-to-use layers alongside your other enabled passes, giving you final Diffuse, Reflection, Refraction, and Volume results.
 
 > _These combinations follow the official [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining)._
 
@@ -57,8 +59,6 @@ Use **Import / Export Settings** to save everything to a JSON file, this is hand
 Tick **Denoise** and **B-PASS** adds a Denoise node to each Light pass (and Light Group) you marked in the Preferences.
 
 In **Compact** mode, the light is denoised _before_ it's multiplied by the color, for a cleaner result.
-
-<!-- SCREENSHOT: Denoise frame -->
 
 > [!NOTE]
 > _Denoise works with **Cycles** only. Eevee renders are already clean, so it's skipped with a message._
