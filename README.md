@@ -71,6 +71,9 @@ In **Compact** mode, the light is denoised _before_ it's multiplied by the color
 - Render engines: **Cycles** and **Eevee**.
 
 # 📥 Download & Install
+> [!IMPORTANT]
+> _**B-PASS** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/bpass/). Until it's approved, it won't show up in **Get Extensions** yet. Thanks for your patience!_
+
 **B-PASS** is on the official **Blender Extensions** platform, so you can install it right inside Blender:
 
 - Go to _Edit → Preferences → Get Extensions_;
