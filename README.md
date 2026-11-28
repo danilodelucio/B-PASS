@@ -56,6 +56,9 @@ The same Preferences panel holds the **File Output** settings, laid out just lik
 > _These combinations follow the official [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining)._
 
 # ✨ Denoise
+
+<img width="1359" height="685" alt="image" src="https://github.com/user-attachments/assets/75eddf5d-61f5-4b98-9ccd-512ecbc75fea" />
+
 Tick **Denoise** and **B-PASS** adds a Denoise node to each Light pass (and Light Group) you marked in the Preferences.
 
 In **Compact** mode, the light is denoised _before_ it's multiplied by the color, for a cleaner result.
