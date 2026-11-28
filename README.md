@@ -39,7 +39,8 @@ The same Preferences panel holds the **File Output** settings, laid out just lik
 
 <img width="836" height="386" alt="image" src="https://github.com/user-attachments/assets/70595315-6eaf-4535-a7ba-352d3a471105" />
 
-Use **Import / Export Settings** to save everything to a JSON file — handy to share your setup with your team, or to bring it to a new computer.
+<br>
+Use **Import / Export Settings** to save everything to a JSON file, this is handy to share your setup with your team, or to bring it to a new computer.
 
 <img width="854" height="478" alt="image" src="https://github.com/user-attachments/assets/96aa9cd6-02ee-4607-9c1b-edb179cb2647" />
 
