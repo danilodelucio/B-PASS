@@ -94,7 +94,6 @@ frames they leave empty.
 | `setup.py` | builds the File Output / Denoise nodes |
 | `ui.py` | B-PASS sidebar tab + operators |
 | `build.sh` | validate + build with `blender --command extension build` (`dist/B-PASS-<version>.zip`, the release / upload file; older versions stay in `dist/`) + install into the real Blender (flatpak); `--zip` = build only |
-| `docs/diagrams.py` | draws the README diagrams (`docs/images/*.svg`) |
 | `LICENSE` | GPL-3.0-or-later |
 | `lab/` | reference scenes (ignored) |
 
