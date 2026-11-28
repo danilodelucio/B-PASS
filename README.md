@@ -71,17 +71,17 @@ In **Compact** mode, the light is denoised _before_ it's multiplied by the color
 - Render engines: **Cycles** and **Eevee**.
 
 # 📥 Download & Install
-- Download the latest release of **B-PASS**:
+**B-PASS** is on the official **Blender Extensions** platform, so you can install it right inside Blender:
 
-👉 [Download B-PASS](https://github.com/danilodelucio/B-PASS/releases/latest/download/B-PASS.zip)
+- Go to _Edit → Preferences → Get Extensions_;
+- Search for **B-PASS** and click **Install**.
 
-- In Blender, go to _Edit → Preferences → Get Extensions_, click the arrow at the top right and choose **Install from Disk...**;
-- Select the `B-PASS.zip` file you downloaded (no need to extract it!).
-
-<!-- GIF: Install from Disk -->
+<!-- GIF: Get Extensions -->
 
 > [!TIP]
-> _Even quicker: drag and drop the `B-PASS.zip` file straight into the Blender window._
+> _Don't see it? Turn on **Allow Online Access** in Edit → Preferences → System (Blender asks the first time you open Get Extensions)._
+
+Blender also lets you know when a new version is out, and updates it for you.
 
 Now open the **Compositor**, press `N` and look for the **B-PASS** tab.
 
