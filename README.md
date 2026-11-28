@@ -23,15 +23,10 @@ In the **Compositor**, press `N` and open the **B-PASS** tab:
 
 That's it!
 
-# 🔄 Changed your passes? Just update!
-Turned on a new pass, or want to try another preset? Press the button again: when the Render Layers node already feeds a B-PASS File Output, the button becomes **Update File Output** and rebuilds the layers, links and helper nodes with the current preset.
-
-Your File Output keeps its place, color and output settings.
-
 # ✏️ Your pass names, set once
 Go to _Edit → Preferences → Add-ons → B-PASS_ and type the layer name of every render pass. They are grouped just like Blender's own **View Layer → Passes** panel, so everything is easy to find.
 
-<img width="1011" height="783" alt="image" src="https://github.com/user-attachments/assets/44dfa01d-ad27-4282-b45c-0684706b0795" />
+<img width="837" height="747" alt="image" src="https://github.com/user-attachments/assets/9279ec66-b9b6-45c0-8b28-0ce5814df150" />
 
 Next to each pass there are two little toggles:
 - 🔗 **Auto Connect**: connect the pass to the File Output when it is enabled.
@@ -42,7 +37,7 @@ Next to each pass there are two little toggles:
 # 💾 Output settings
 The same Preferences panel holds the **File Output** settings, laid out just like the node itself: folder, file name, Multi-Layer EXR or single images, file format, color depth, compression and color management.
 
-<img width="1010" height="781" alt="image" src="https://github.com/user-attachments/assets/b595977d-c278-4b73-a082-36dc1e2b6012" />
+<img width="836" height="386" alt="image" src="https://github.com/user-attachments/assets/70595315-6eaf-4535-a7ba-352d3a471105" />
 
 Use **Import / Export Settings** to save everything to a JSON file — handy to share your setup with your team, or to bring it to a new computer.
 
@@ -58,7 +53,7 @@ Use **Import / Export Settings** to save everything to a JSON file — handy to 
 > _These combinations follow the official [Blender Manual: Combining Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html#combining)._
 
 # ✨ Denoise
-Tick **Denoise** and **B-PASS** adds a Denoise node to each Light pass (and Light Group) you marked in the Preferences, using the Albedo and Normal passes as guides. If the **Denoising Data** passes are off, they are turned on for you.
+Tick **Denoise** and **B-PASS** adds a Denoise node to each Light pass (and Light Group) you marked in the Preferences.
 
 In **Compact** mode, the light is denoised _before_ it's multiplied by the color, for a cleaner result.
 
@@ -89,9 +84,8 @@ Now open the **Compositor**, press `N` and look for the **B-PASS** tab.
 Enjoy!
 
 # 📜 License
-**B-PASS** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself).
 
-- ✅ Use it for personal **and commercial** projects, at no cost;
+**B-PASS** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself), and you can use it for personal **and commercial** projects, at no cost.
 
 # ☕ Support me!
 
