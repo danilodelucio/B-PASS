@@ -74,7 +74,7 @@ In **Compact** mode, the light is denoised _before_ it's multiplied by the color
 There are two ways to install **B-PASS**. Pick the one you like best:
 
 <details>
-<summary><b>🧩 Option 1: Blender Extensions (inside Blender)</b></summary>
+<summary><b>🧩 Blender Extensions (inside Blender)</b></summary>
 <br>
 
 > [!IMPORTANT]
@@ -95,10 +95,10 @@ Blender also lets you know when a new version is out, and updates it for you.
 </details>
 
 <details>
-<summary><b>📦 Option 2: Download from GitHub</b></summary>
+<summary><b>📦 Download here</b></summary>
 <br>
 
-- ⬇️ [**Download B-PASS 0.1.0**](https://github.com/danilodelucio/B-PASS/releases/download/v0.1.0/B-PASS-0.1.0.zip) (or see [all releases](https://github.com/danilodelucio/B-PASS/releases));
+- ⬇️ [**Download B-PASS**](https://github.com/danilodelucio/B-PASS/releases/download/v0.1.0/B-PASS-0.1.0.zip);
 - In Blender, go to _Edit → Preferences → Add-ons_;
 - Click the **⌄** menu at the top right and choose **Install from Disk...**;
 - Select the `.zip` you downloaded (no need to unzip it).
