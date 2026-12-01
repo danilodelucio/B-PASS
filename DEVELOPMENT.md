@@ -106,5 +106,6 @@ Internal ids use the `bpass_` / `BPASS_` prefix.
 4. First time: <https://extensions.blender.org/submit/> (Blender ID login), upload the zip, add a
    description, icon (256x256) and screenshots/GIFs; a moderator reviews it before it is listed.
    Updates: "Upload new version" on the extension page with the new zip.
-5. Optional: attach the same zip to a GitHub release (the README sends users to Get Extensions, not to a release link).
+5. GitHub release: `gh release create v<version> dist/B-PASS-<version>.zip`, then update the
+   versioned download link in the README (Download & Install > Option 2) to the new version.
 6. Users need *Preferences > System > Allow Online Access* on to see it in *Get Extensions*.
