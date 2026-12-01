@@ -84,7 +84,7 @@ There are two ways to install **B-PASS**. Pick the one you like best:
 <summary><b>🧩 Blender Extensions (inside Blender)</b></summary>
 <br>
 
-> _**B-PASS** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/bpass/). Until it's approved, it won't show up in **Get Extensions** yet, so use **Option 2** for now. Thanks for your patience!_
+> _**B-PASS** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/bpass/). Until it's approved, it won't show up in **Get Extensions** yet, so use **Download Zip** for now. Thanks for your patience!_
 
 </details>
 
