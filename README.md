@@ -1,6 +1,13 @@
 # B-PASS
 ### Blender Passes Auto Setup & Save
 
+[![Blender 5.0+](https://img.shields.io/badge/Blender-5.0%2B-E87D0D?logo=blender&logoColor=white)](https://www.blender.org/download/)
+[![Release](https://img.shields.io/github/v/release/danilodelucio/B-PASS?label=release&color=blue)](https://github.com/danilodelucio/B-PASS/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/danilodelucio/B-PASS/total?color=brightgreen)](https://github.com/danilodelucio/B-PASS/releases)
+[![Cycles | Eevee](https://img.shields.io/badge/Cycles%20%7C%20Eevee-supported-5A5A5A)](#-blender-compatibility)
+[![License: GPL-3.0](https://img.shields.io/github/license/danilodelucio/B-PASS?color=lightgrey)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/danilodelucio/B-PASS?color=yellow)](https://github.com/danilodelucio/B-PASS/stargazers)
+
 <img width="1280" height="480" alt="bpass_cover_v1" src="https://github.com/user-attachments/assets/56c72f5a-bbde-4df6-834c-cc4b97af153e" />
 
 <br>✅ One click to create the File Output node, fully connected;
