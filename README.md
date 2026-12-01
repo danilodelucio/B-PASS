@@ -77,25 +77,12 @@ There are two ways to install **B-PASS**. Pick the one you like best:
 <summary><b>🧩 Blender Extensions (inside Blender)</b></summary>
 <br>
 
-> [!IMPORTANT]
 > _**B-PASS** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/bpass/). Until it's approved, it won't show up in **Get Extensions** yet, so use **Option 2** for now. Thanks for your patience!_
-
-**B-PASS** is on the official **Blender Extensions** platform, so you can install it right inside Blender:
-
-- Go to _Edit → Preferences → Get Extensions_;
-- Search for **B-PASS** and click **Install**.
-
-<!-- GIF: Get Extensions -->
-
-> [!TIP]
-> _Don't see it? Turn on **Allow Online Access** in Edit → Preferences → System (Blender asks the first time you open Get Extensions)._
-
-Blender also lets you know when a new version is out, and updates it for you.
 
 </details>
 
 <details>
-<summary><b>📦 Download here</b></summary>
+<summary><b>📦 Download Zip</b></summary>
 <br>
 
 - ⬇️ [**Download B-PASS**](https://github.com/danilodelucio/B-PASS/releases/download/v0.1.0/B-PASS-0.1.0.zip);
@@ -103,7 +90,6 @@ Blender also lets you know when a new version is out, and updates it for you.
 - Click the **⌄** menu at the top right and choose **Install from Disk...**;
 - Select the `.zip` you downloaded (no need to unzip it).
 
-> [!NOTE]
 > _Installed this way, Blender won't update it for you. Come back here for new versions, or switch to **Option 1** once it's approved._
 
 </details>
