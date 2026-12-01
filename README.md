@@ -71,8 +71,14 @@ In **Compact** mode, the light is denoised _before_ it's multiplied by the color
 - Render engines: **Cycles** and **Eevee**.
 
 # 📥 Download & Install
+There are two ways to install **B-PASS**. Pick the one you like best:
+
+<details>
+<summary><b>🧩 Option 1: Blender Extensions (inside Blender)</b></summary>
+<br>
+
 > [!IMPORTANT]
-> _**B-PASS** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/bpass/). Until it's approved, it won't show up in **Get Extensions** yet. Thanks for your patience!_
+> _**B-PASS** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/bpass/). Until it's approved, it won't show up in **Get Extensions** yet, so use **Option 2** for now. Thanks for your patience!_
 
 **B-PASS** is on the official **Blender Extensions** platform, so you can install it right inside Blender:
 
@@ -85,6 +91,24 @@ In **Compact** mode, the light is denoised _before_ it's multiplied by the color
 > _Don't see it? Turn on **Allow Online Access** in Edit → Preferences → System (Blender asks the first time you open Get Extensions)._
 
 Blender also lets you know when a new version is out, and updates it for you.
+
+💬 Once it's live, a **rating and a short review** on the [B-PASS page at Blender Extensions](https://extensions.blender.org/add-ons/bpass/) helps a lot! It makes the add-on easier to find for other artists and lets me know what you think.
+
+</details>
+
+<details>
+<summary><b>📦 Option 2: Download from GitHub</b></summary>
+<br>
+
+- ⬇️ [**Download B-PASS 0.1.0**](https://github.com/danilodelucio/B-PASS/releases/download/v0.1.0/B-PASS-0.1.0.zip) (or see [all releases](https://github.com/danilodelucio/B-PASS/releases));
+- In Blender, go to _Edit → Preferences → Add-ons_;
+- Click the **⌄** menu at the top right and choose **Install from Disk...**;
+- Select the `.zip` you downloaded (no need to unzip it).
+
+> [!NOTE]
+> _Installed this way, Blender won't update it for you. Come back here for new versions, or switch to **Option 1** once it's approved._
+
+</details>
 
 Now open the **Compositor**, press `N` and look for the **B-PASS** tab.
 
