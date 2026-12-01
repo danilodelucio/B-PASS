@@ -92,8 +92,6 @@ There are two ways to install **B-PASS**. Pick the one you like best:
 
 Blender also lets you know when a new version is out, and updates it for you.
 
-💬 Once it's live, a **rating and a short review** on the [B-PASS page at Blender Extensions](https://extensions.blender.org/add-ons/bpass/) helps a lot! It makes the add-on easier to find for other artists and lets me know what you think.
-
 </details>
 
 <details>
