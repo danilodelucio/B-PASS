@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "bpass"
-version = "0.1.0"
+version = "0.1.1"
 name = "B-PASS"
 tagline = "Blender Passes Auto Setup & Save: File Output, names, denoise"
 maintainer = "Danilo de Lucio"
