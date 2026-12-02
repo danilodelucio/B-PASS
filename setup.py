@@ -55,8 +55,8 @@ NODE_COLOR_SV = 0.3   # node color: random hue, fixed saturation / value
 # Layout, in node-editor units (measured on 5.3 screenshots).
 GAP = 120          # Render Layers -> first column / File Output
 HELPER_WIDTH = 180 # collapsed helper nodes (Add, Denoise, Multiply)
-COLUMN = 220       # column step of the helper nodes
-ROW_STEP = 42      # minimum vertical step between helper rows
+COLUMN = 260       # column step of the helper nodes
+ROW_STEP = 100     # minimum vertical step between helper rows (collapsed Denoise is ~70 tall)
 FRAME_GAP = 70     # extra room between two frames (frame label + border)
 CLUSTER_GAP = 160  # a helper row this far below the previous one starts a new frame
 FO_FIRST_SOCKET = 76   # File Output top -> first input socket (below directory / file name)
