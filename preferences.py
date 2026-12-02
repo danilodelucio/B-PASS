@@ -81,8 +81,7 @@ def _annotations():
             description="Folder the File Output node writes to (path templates such as {blend_name} work)"),
         "file_name": P.StringProperty(
             name="File Name", default="{blend_name}.####",
-            description="File name of the File Output node (#### = frame number). "
-                        "With several Render Layers selected, each view layer name is added to it"),
+            description="File name of the File Output node (#### = frame number)"),
         "save_as_render": P.BoolProperty(
             name="Save as Render", default=True,
             description="Apply the render color management (view transform, look) to the saved images"),

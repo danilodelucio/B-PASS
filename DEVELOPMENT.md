@@ -56,8 +56,8 @@ frames they leave empty.
 ## What it builds
 - One File Output per Render Layers node (label "B-PASS - File Output", a random
   hue at saturation / value 0.3), one layer per **enabled** output with Auto Connect on,
-  in socket order. Several Render Layers at once, or a scene with several view layers: each
-  new file name gets `_<view layer>` before the frame number so they never overwrite each other.
+  in socket order. The file name is exactly the one in the preferences (no view layer
+  suffix): with several view layers rendered at once, the user makes the names unique.
 - Known passes get the names from the preferences. **Shader AOVs** and any unknown
   output keep their socket name; **Light Groups** get the group name (no `Combined_`).
 - **Cryptomatte**: a `<base>` layer fed by the beauty, then `<base>00..02` (as in the template).

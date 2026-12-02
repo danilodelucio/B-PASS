@@ -27,15 +27,6 @@ def _selected(tree, idname):
     return sorted(nodes, key=lambda n: -n.location.y)   # top to bottom
 
 
-def _file_name_for(base, layer, many):
-    """With several Render Layers, each file gets its view layer name (before the
-    frame number) so the File Outputs never overwrite each other."""
-    if not many:
-        return base
-    head, sep, tail = base.partition(".#")
-    return f"{head}_{layer}{sep}{tail}"
-
-
 def plan_jobs(context):
     """What Create / Update File Output will do: (jobs, error). A job is
     (render layers node or None, file output node or None): no Render Layers =
@@ -131,7 +122,6 @@ class BPASS_OT_create_file_output(bpy.types.Operator):
         prefs = get_prefs(context)
         denoise = context.scene.bpass_denoise
         preset = context.scene.bpass_setup
-        many = len(jobs) > 1 or len(context.scene.view_layers) > 1
         done, created, updated = [], 0, 0
         for rl, fo in jobs:
             if rl is None:
@@ -142,8 +132,7 @@ class BPASS_OT_create_file_output(bpy.types.Operator):
                             n.location = (rl.location.x + rl.width + setup.GAP, rl.location.y + 200)
                 self.report({"INFO"}, f"Created a Render Layers node for {rl.layer}")
             is_update = fo is not None
-            fo, msgs = setup.build(context, tree, rl, prefs, denoise, preset, fo,
-                                   _file_name_for(prefs.file_name, rl.layer, many))
+            fo, msgs = setup.build(context, tree, rl, prefs, denoise, preset, fo)
             done.append(fo)
             created += not is_update
             updated += is_update
