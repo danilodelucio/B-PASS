@@ -92,7 +92,7 @@ There are two ways to install **B-PASS**. Pick the one you like best:
 <summary><b>📦 Download Zip</b></summary>
 <br>
 
-- ⬇️ [**Download B-PASS**](https://github.com/danilodelucio/B-PASS/releases/download/v0.1.1/B-PASS-0.1.1.zip);
+- ⬇️ [**Download B-PASS**](https://github.com/danilodelucio/B-PASS/releases/download/v0.1.2/B-PASS-0.1.2.zip);
 - In Blender, go to _Edit → Preferences → Add-ons_;
 - Click the **⌄** menu at the top right and choose **Install from Disk...**;
 - Select the `.zip` you downloaded (no need to unzip it).
