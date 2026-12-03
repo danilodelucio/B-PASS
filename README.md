@@ -111,6 +111,8 @@ There are two ways to install **B-PASS**. Pick the one you like best:
 
 Now open the **Compositor**, press `N` and look for the **B-PASS** tab.
 
+<img width="368" height="232" alt="image" src="https://github.com/user-attachments/assets/b736326e-f3f5-4323-9675-f218bb44b670" />
+
 Enjoy!
 
 # 📜 License
