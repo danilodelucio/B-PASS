@@ -90,6 +90,8 @@ There are two ways to install **B-PASS**. Pick the one you like best:
 - If it's your first time there, click **Allow Online Access**;
 - Search for **B-PASS** and click **Install**.
 
+<img width="1076" height="364" alt="image" src="https://github.com/user-attachments/assets/71f0b21e-5874-4fb5-a6e2-068a4950f53a" />
+
 > _This is the recommended way: Blender will let you know when a new version is out, and you can update it from the same place._
 
 </details>
